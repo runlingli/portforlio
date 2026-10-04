@@ -433,7 +433,7 @@ const EXPERIENCES: Experience[] = [
   },
   {
     role: { en: "Software Engineer Intern", zh: "软件工程实习生" },
-    org: { en: "Lianqing Power Technology Co. · Chongqing, China", zh: "联庆动力科技 · 中国重庆" },
+    org: { en: "Lianqing Power Technology Co. · Chongqing, China", zh: "Lianqing Power Technology Co. · 中国重庆" },
     period: { en: "Jun 2025 – Sep 2025", zh: "2025.06 – 2025.09" },
     stack: ["Java", "Python", "FAISS", "OpenAI API"],
     bullets: {
