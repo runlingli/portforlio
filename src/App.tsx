@@ -30,6 +30,15 @@ type Project = {
   github: string | null;
   demo: string | null;
   previewImgs?: string[];
+  minor?: boolean;
+};
+
+type Experience = {
+  role: Record<Lang, string>;
+  org: Record<Lang, string>;
+  period: Record<Lang, string>;
+  stack: string[];
+  bullets: Record<Lang, string[]>;
 };
 
 type InfoRow = {
@@ -69,9 +78,38 @@ const PROJECTS: Project[] = [
       ],
     },
     tags: ["Java 21", "Spring Boot", "Redis", "Kafka", "Elasticsearch", "Spring AI"],
-    github: "https://github.com/runlingli",
+    github: "https://github.com/runlingli/LingoCafe",
     demo: "https://lingocafe.online",
     previewImgs: [_p("lingocafe1.png"), _p("lingocafe2.png"), _p("lingocafe3.png")],
+  },
+  {
+    icon: "briefcase",
+    iconBackground: "oklch(.92 .05 160)",
+    iconColor: "oklch(.40 .12 160)",
+    surface: "oklch(.92 .04 160)",
+    surfaceAccent: "oklch(.87 .055 160)",
+    labelColor: "oklch(.45 .08 160)",
+    patternRotation: "rotate(-30)",
+    name: { en: "OFFER · Job-Search Agent", zh: "OFFER · 求职 Agent" },
+    summary: {
+      en: "My own job-search system across iPhone, Mac and a cloud server: an iOS app with a share extension, a Claude Code agent on the Mac, and a self-hosted job board with CI/CD.",
+      zh: "横跨 iPhone、Mac 和云服务器的个人求职系统：带分享扩展的 iOS App、跑在 Mac 上的 Claude Code agent，以及自托管、带 CI/CD 的 Job Board。",
+    },
+    description: {
+      en: [
+        "iOS app (SwiftUI) with a Share Extension: links shared from YouTube, Bilibili or Xiaohongshu are queued as JSON requests and synced to the Mac through iCloud Drive.",
+        "Mac agent: a launchd-watched Python worker runs Claude Code headless (claude -p) over the request and my career files, then writes the answer back for the app to display.",
+        "Job board web app served at offer.runling.online from Docker behind Traefik; every push to main auto-deploys through GitHub Actions with a restricted deploy key, and data volumes are backed up daily.",
+      ],
+      zh: [
+        "iOS App（SwiftUI）+ 分享扩展：从 YouTube、B 站、小红书分享的内容写成 JSON 请求，经 iCloud Drive 同步到 Mac。",
+        "Mac 端 agent：launchd 监听的 Python 进程以无界面方式调用 Claude Code（claude -p），结合我的求职资料处理请求，再把结果写回给 App 显示。",
+        "Job Board 网页部署在 offer.runling.online（Docker + Traefik）；推送到 main 即由 GitHub Actions 通过受限部署钥匙自动上线，数据卷每日备份。",
+      ],
+    },
+    tags: ["Swift", "SwiftUI", "Python", "Claude Code", "Docker", "GitHub Actions"],
+    github: null,
+    demo: null,
   },
   {
     icon: "layers",
@@ -101,7 +139,7 @@ const PROJECTS: Project[] = [
       ],
     },
     tags: ["Python", "Flask", "pgvector", "DeepSeek", "GCP Cloud Run", "Cloud SQL"],
-    github: "https://github.com/runlingli",
+    github: null,
     demo: "https://apps.apple.com/us/app/aconn/id6760412162",
     previewImgs: [_p("aconn1.png"), _p("aconn2.png"), _p("aconn3.png")],
   },
@@ -131,8 +169,283 @@ const PROJECTS: Project[] = [
       ],
     },
     tags: ["Python", "LlamaIndex", "Qdrant", "LangGraph", "FastAPI", "RAGAS"],
-    github: "https://github.com/runlingli",
+    github: "https://github.com/runlingli/TaxCounsel",
     demo: null,
+  },
+  {
+    icon: "building-2",
+    iconBackground: "oklch(.92 .05 30)",
+    iconColor: "oklch(.40 .12 30)",
+    surface: "oklch(.92 .04 30)",
+    surfaceAccent: "oklch(.87 .055 30)",
+    labelColor: "oklch(.45 .08 30)",
+    patternRotation: "rotate(60)",
+    name: { en: "TinyRent", zh: "TinyRent" },
+    summary: {
+      en: "A rental listing platform built as Go microservices, with async email and logging over RabbitMQ.",
+      zh: "用 Go 微服务构建的租房信息平台，邮件与日志通过 RabbitMQ 异步处理。",
+    },
+    description: {
+      en: [
+        "Seven Go services (broker, auth, post, favorite, logger, mail, listener) built with Chi and containerized with Docker.",
+        "JWT and OAuth2 authentication with email verification; Redis for tokens and sessions.",
+        "Property CRUD, geolocation-based search and favorites on PostgreSQL and MongoDB; notifications and audit logs flow asynchronously through RabbitMQ.",
+      ],
+      zh: [
+        "七个 Go 服务（broker、auth、post、favorite、logger、mail、listener），基于 Chi，全部 Docker 化。",
+        "JWT + OAuth2 认证与邮箱验证；Redis 存储 token 与会话。",
+        "房源增删改查、地理位置搜索与收藏，数据存于 PostgreSQL 和 MongoDB；通知和审计日志经 RabbitMQ 异步流转。",
+      ],
+    },
+    tags: ["Go", "RabbitMQ", "PostgreSQL", "MongoDB", "Redis", "Docker"],
+    github: "https://github.com/runlingli/TinyRent",
+    demo: null,
+  },
+  {
+    icon: "scale",
+    iconBackground: "oklch(.92 .05 330)",
+    iconColor: "oklch(.40 .12 330)",
+    surface: "oklch(.92 .04 330)",
+    surfaceAccent: "oklch(.87 .055 330)",
+    labelColor: "oklch(.45 .08 330)",
+    patternRotation: "rotate(-60)",
+    name: { en: "Prompt Evaluation Platform", zh: "Prompt 评测平台" },
+    summary: {
+      en: "Run one prompt across 8 LLMs side by side; parallel dispatch cut average response time by about 88%.",
+      zh: "一个 prompt 同时跑 8 个大模型并排比较；并行调度让平均响应时间缩短约 88%。",
+    },
+    description: {
+      en: [
+        "FastAPI + LiteLLM unified API across 8 models; asyncio fires every request concurrently instead of sequentially.",
+        "Results persisted to PostgreSQL for history and replay.",
+        "React + TypeScript side-by-side comparison UI with Markdown rendering and Zustand-synchronized state.",
+      ],
+      zh: [
+        "FastAPI + LiteLLM 统一封装 8 个模型；asyncio 并发发起请求，取代串行调用。",
+        "结果写入 PostgreSQL，可查看历史与回放。",
+        "React + TypeScript 并排对比界面，Markdown 渲染，Zustand 同步状态。",
+      ],
+    },
+    tags: ["Python", "FastAPI", "LiteLLM", "PostgreSQL", "React", "TypeScript"],
+    github: "https://github.com/runlingli/Prompt_evaluation_platform",
+    demo: null,
+  },
+  {
+    icon: "recycle",
+    iconBackground: "oklch(.92 .05 15)",
+    iconColor: "oklch(.40 .12 15)",
+    surface: "oklch(.92 .04 15)",
+    surfaceAccent: "oklch(.87 .055 15)",
+    labelColor: "oklch(.45 .08 15)",
+    patternRotation: "rotate(45)",
+    name: { en: "reHome", zh: "reHome" },
+    summary: {
+      en: "HackDavis 2026: a move-out marketplace where graduating students give away or sell furniture to local residents.",
+      zh: "HackDavis 2026 作品：毕业季搬家市场，毕业生把家具送给或卖给本地居民。",
+    },
+    description: {
+      en: [
+        "SwiftUI + Combine iOS app and a React + Zustand web app sharing one Firebase backend (Auth + Firestore).",
+        "AI-assisted listing generation from photos, pickup time windows, real-time messaging and two-sided handoff confirmation.",
+        "Unclaimed items are routed to donation.",
+      ],
+      zh: [
+        "SwiftUI + Combine iOS 端与 React + Zustand 网页端共用 Firebase 后端（Auth + Firestore）。",
+        "上传照片由 AI 辅助生成商品信息；取货时间窗口、实时消息、双方交接确认。",
+        "无人认领的物品自动转为捐赠。",
+      ],
+    },
+    tags: ["SwiftUI", "React", "Firebase", "Firestore"],
+    github: "https://github.com/runlingli/reHome",
+    demo: null,
+    minor: true,
+  },
+  {
+    icon: "school",
+    iconBackground: "oklch(.92 .05 200)",
+    iconColor: "oklch(.40 .12 200)",
+    surface: "oklch(.92 .04 200)",
+    surfaceAccent: "oklch(.87 .055 200)",
+    labelColor: "oklch(.45 .08 200)",
+    patternRotation: "rotate(45)",
+    name: { en: "SchoolCMS", zh: "SchoolCMS" },
+    summary: {
+      en: "Prototype school administration and staff evaluation platform with role-based access control.",
+      zh: "学校行政与教职工绩效评估平台原型，带基于角色的权限控制。",
+    },
+    description: {
+      en: [
+        "FastAPI + SQLAlchemy + PostgreSQL backend with JWT auth and RBAC; pytest suite on an isolated in-memory database.",
+        "React + TypeScript + Vite frontend with TanStack Query and Recharts dashboards; Docker Compose for one-command setup.",
+      ],
+      zh: [
+        "FastAPI + SQLAlchemy + PostgreSQL 后端，JWT 认证与 RBAC；pytest 测试使用独立内存数据库。",
+        "React + TypeScript + Vite 前端，TanStack Query 与 Recharts 仪表盘；Docker Compose 一键启动。",
+      ],
+    },
+    tags: ["FastAPI", "PostgreSQL", "React", "TypeScript"],
+    github: "https://github.com/runlingli/schoolCMS",
+    demo: null,
+    minor: true,
+  },
+  {
+    icon: "subtitles",
+    iconBackground: "oklch(.92 .05 260)",
+    iconColor: "oklch(.40 .12 260)",
+    surface: "oklch(.92 .04 260)",
+    surfaceAccent: "oklch(.87 .055 260)",
+    labelColor: "oklch(.45 .08 260)",
+    patternRotation: "rotate(45)",
+    name: { en: "Scribe Desktop", zh: "Scribe Desktop" },
+    summary: {
+      en: "A Windows video player for language learners, with offline bilingual SRT subtitles.",
+      zh: "面向语言学习者的 Windows 视频播放器，支持离线中英双语 SRT 字幕。",
+    },
+    description: {
+      en: [
+        "Built with Tauri, React and TypeScript.",
+        "Matches subtitle files to videos by filename (video.zh.srt, video.en.srt) and shows both languages side by side in a transcript view.",
+      ],
+      zh: [
+        "基于 Tauri、React 和 TypeScript。",
+        "按文件名自动匹配字幕（video.zh.srt、video.en.srt），在字幕视图中并排显示两种语言。",
+      ],
+    },
+    tags: ["Tauri", "React", "TypeScript"],
+    github: "https://github.com/runlingli/Scribe_desktop",
+    demo: null,
+    minor: true,
+  },
+  {
+    icon: "git-pull-request",
+    iconBackground: "oklch(.92 .05 100)",
+    iconColor: "oklch(.40 .12 100)",
+    surface: "oklch(.92 .04 100)",
+    surfaceAccent: "oklch(.87 .055 100)",
+    labelColor: "oklch(.45 .08 100)",
+    patternRotation: "rotate(45)",
+    name: { en: "OSS Contributor Skill", zh: "开源贡献 Skill" },
+    summary: {
+      en: "A Claude Code / Codex skill that finds unclaimed issues in AI/ML repos and tracks my claims and PRs.",
+      zh: "一个 Claude Code / Codex skill：在 AI/ML 仓库里找没人认领的 issue，并跟踪认领与 PR 进度。",
+    },
+    description: {
+      en: [
+        "Five-point verification filters out issues that are already claimed or stale.",
+        "Daily claim tracking, PR status monitoring and deadline reminders; Python standard library only.",
+      ],
+      zh: [
+        "五项校验过滤掉已被认领或过期的 issue。",
+        "每日跟踪认领与 PR 状态并提醒截止时间；只用 Python 标准库。",
+      ],
+    },
+    tags: ["Python", "Claude Code"],
+    github: "https://github.com/runlingli/oss-contributor-skill",
+    demo: null,
+    minor: true,
+  },
+  {
+    icon: "users",
+    iconBackground: "oklch(.92 .05 60)",
+    iconColor: "oklch(.40 .12 60)",
+    surface: "oklch(.92 .04 60)",
+    surfaceAccent: "oklch(.87 .055 60)",
+    labelColor: "oklch(.45 .08 60)",
+    patternRotation: "rotate(45)",
+    name: { en: "CoStudy", zh: "CoStudy" },
+    summary: {
+      en: "A study-with-a-partner web app that runs on one machine and serves other devices over the local network.",
+      zh: "和固定搭档一起学习的网页应用，在一台电脑上运行，局域网内其他设备都能访问。",
+    },
+    description: {
+      en: [
+        "React + TypeScript + Tailwind frontend served from a single Express port.",
+        "Accounts and progress stored with Node's built-in SQLite.",
+      ],
+      zh: [
+        "React + TypeScript + Tailwind 前端，与 Express 后端共用一个端口。",
+        "账号与进度用 Node 内置 SQLite 存储。",
+      ],
+    },
+    tags: ["React", "TypeScript", "Express", "SQLite"],
+    github: "https://github.com/runlingli/CoStudy",
+    demo: null,
+    minor: true,
+  },
+];
+
+const EXPERIENCES: Experience[] = [
+  {
+    role: { en: "Student Software Developer", zh: "学生软件开发" },
+    org: { en: "UC Davis Information & Educational Technology · MyInfoVault", zh: "UC Davis 信息与教育技术部（IET）· MyInfoVault" },
+    period: { en: "Sep 2026 – Present", zh: "2026.09 – 至今" },
+    stack: ["Java", "JSP/JSTL", "JavaScript", "jQuery", "MariaDB", "Tomcat 9", "Maven"],
+    bullets: {
+      en: [
+        "Traced a production save failure through browser console, Apache and Tomcat logs, and MariaDB to an enum value the application sent but the deployed schema never received, a rename shipped without a migration; fixed it at the application layer and documented the constraint inline.",
+        "Restored column sorting on the user dashboard by migrating a 400-line legacy JSP onto the project's shared page tag and initializing the DataTables plugin from a dedicated module.",
+        "Surfaced blocking issues outside assigned scope: a CI pipeline failing on every branch due to an end-of-life base image, and four errors in the developer onboarding guide that were adopted into team documentation.",
+      ],
+      zh: [
+        "沿浏览器控制台、Apache 与 Tomcat 日志、MariaDB 逐层排查一个线上保存失败，定位到应用发送的枚举值在已部署的表结构中不存在（改名时漏了数据库迁移）；在应用层修复并在代码中注明约束。",
+        "把一个 400 行的旧 JSP 迁移到项目统一的页面标签，并在独立模块中初始化 DataTables，恢复了用户面板的列排序。",
+        "主动报告职责范围外的阻塞问题：因基础镜像停止维护导致所有分支 CI 失败；以及开发者入职文档中的四处错误，已被团队采纳修正。",
+      ],
+    },
+  },
+  {
+    role: { en: "Software Engineer Intern", zh: "软件工程实习生" },
+    org: { en: "Technical Consulting & Research, Inc. (TCR) · Remote", zh: "Technical Consulting & Research, Inc.（TCR）· 远程" },
+    period: { en: "Jul 2026 – Sep 2026", zh: "2026.07 – 2026.09" },
+    stack: ["Python", "Flask", "React", "JavaScript", "PostgreSQL"],
+    bullets: {
+      en: [
+        "Developed prototype web applications with role-based access control, single sign-on across applications, and privileged/unprivileged account separation; React front end, Flask + PostgreSQL back end.",
+        "Built and refactored a Flask cybersecurity compliance-assessment platform (framework assessments with versioning, evidence linking, POA&M tracking, PDF/DOCX/CSV reports), moving a monolithic app.py into modular Blueprints plus a services layer.",
+        "Worked across the SDLC and presented weekly progress and roadmap in reviews with the CEO and VP of Engineering.",
+      ],
+      zh: [
+        "开发带角色权限控制（RBAC）、跨应用单点登录、特权/非特权账号分离的原型 Web 应用；前端 React，后端 Flask + PostgreSQL。",
+        "开发并重构一个 Flask 网络安全合规评估平台（带版本的框架评估、证据关联、POA&M 跟踪、PDF/DOCX/CSV 报告），把单体 app.py 拆成模块化 Blueprints 加 service 层。",
+        "参与完整开发流程，每周在 CEO 与工程副总裁参加的评审会上汇报进展与路线图。",
+      ],
+    },
+  },
+  {
+    role: { en: "Software Engineer", zh: "软件工程师" },
+    org: { en: "UC Davis CodeLab × Google · Google Careers platform", zh: "UC Davis CodeLab × Google · Google Careers 平台" },
+    period: { en: "Jan 2026 – Jun 2026", zh: "2026.01 – 2026.06" },
+    stack: ["Python", "FastAPI", "Pydantic", "pytest", "Docker", "GCP Cloud Run", "Next.js", "TypeScript"],
+    bullets: {
+      en: [
+        "Wrapped the team's resume-to-job recommender in a FastAPI service with 5 endpoints (text and PDF matching, skill and location suggestions, health), replacing the 100-job mock with the real 139-job Google catalog.",
+        "Containerized the service for GCP Cloud Run, replaced sys.path hacks with a pyproject.toml install, and added 10 smoke tests covering every endpoint and its 400/413/422 error paths.",
+        "Built the Mountain View locations page from Figma in Next.js + TypeScript, with a reusable auto-scroll carousel, video player, interactive map card and mobile layout.",
+        "Benchmarked pymupdf4llm against Docling for resume PDF-to-text (20 to 50× faster, cleaner output) and wrote the FastAPI vs. Flask and Cloud Run cost analysis.",
+      ],
+      zh: [
+        "把团队的简历-岗位推荐模型封装成 FastAPI 服务，共 5 个接口（文本与 PDF 匹配、技能与地点建议、健康检查），用真实的 139 个 Google 岗位替换了 100 条模拟数据。",
+        "为 GCP Cloud Run 做容器化，用 pyproject.toml 安装替代 sys.path 拼接，并补了 10 个冒烟测试，覆盖所有接口及 400/413/422 错误路径。",
+        "按 Figma 用 Next.js + TypeScript 实现 Mountain View 地点页面，含可复用的自动滚动轮播、视频播放器、交互地图卡片和移动端布局。",
+        "对比 pymupdf4llm 与 Docling 的简历 PDF 转文本效果（快 20 到 50 倍、输出更干净），并完成 FastAPI 与 Flask、Cloud Run 成本的分析。",
+      ],
+    },
+  },
+  {
+    role: { en: "Software Engineer Intern", zh: "软件工程实习生" },
+    org: { en: "Lianqing Power Technology Co. · Chongqing, China", zh: "联庆动力科技 · 中国重庆" },
+    period: { en: "Jun 2025 – Sep 2025", zh: "2025.06 – 2025.09" },
+    stack: ["Java", "Python", "FAISS", "OpenAI API"],
+    bullets: {
+      en: [
+        "Developed CRUD REST APIs in Java for the medical device product catalog and cart management.",
+        "Built a RAG Q&A assistant over device specification PDFs with FAISS and embeddings, so staff could query technical documentation in natural language and get answers with citations.",
+      ],
+      zh: [
+        "用 Java 开发医疗器械产品目录与购物车的 CRUD REST 接口。",
+        "基于 FAISS 与向量嵌入，为设备规格书 PDF 搭建 RAG 问答助手，员工可用自然语言查询技术文档并得到带出处的回答。",
+      ],
+    },
   },
 ];
 
@@ -142,6 +455,7 @@ const INTERESTS = [
   "Kafka & event streaming",
   "Elasticsearch full-text search",
   "RAG pipelines",
+  "LLM agents & tool use",
   "LLM evaluation with RAGAS",
   "GCP Cloud Run & Cloud SQL",
   "React + TypeScript",
@@ -153,44 +467,23 @@ const STATUS_ROWS: InfoRow[] = [
   {
     icon: "graduation-cap",
     tone: "b",
-    title: { en: "B.S. in Computer Science", zh: "计算机科学本科在读" },
-    subtitle: { en: "UC Davis · 2023 - Present", zh: "UC Davis · 2023 至今" },
+    title: { en: "B.S. in Computer Science", zh: "计算机科学本科" },
+    subtitle: { en: "UC Davis · Expected Dec 2026", zh: "UC Davis · 2026 年 12 月毕业" },
   },
   {
     icon: "cpu",
     tone: "p",
-    title: { en: "Software Engineer · CodeLab × Google", zh: "软件工程师 · CodeLab × Google" },
-    subtitle: { en: "Resume matching pipeline · GCP Cloud Run", zh: "简历匹配系统 · GCP Cloud Run" },
+    title: { en: "Student Software Developer · UC Davis IET", zh: "学生软件开发 · UC Davis IET" },
+    subtitle: { en: "MyInfoVault · Java, JSP, MariaDB", zh: "MyInfoVault · Java、JSP、MariaDB" },
     modal: true,
   },
   {
     icon: "zap",
     tone: "g",
-    title: { en: "Open to 2026 opportunities", zh: "开放 2026 岗位机会" },
-    subtitle: { en: "Backend · ML · full-stack", zh: "后端 · ML · 全栈" },
+    title: { en: "Open to new grad roles", zh: "开放 2026 届校招岗位" },
+    subtitle: { en: "Backend · LLM agents · full-stack", zh: "后端 · LLM Agent · 全栈" },
   },
 ];
-
-const CODELAB_EXP = {
-  previewImg: _p("codelab1.jpg"),
-  title: { en: "CodeLab × Google", zh: "CodeLab × Google" },
-  role: { en: "Software Engineer", zh: "软件工程师" },
-  description: {
-    en: [
-      "Built a resume-to-job-description matching pipeline for a Google-sponsored CodeLab Davis project.",
-      "Designed and deployed a cloud-native NLP service on GCP Cloud Run for semantic matching of candidate profiles against job listings at scale.",
-      "Collaborated with a cross-functional student engineering team in an agile sprint environment.",
-    ],
-    zh: [
-      "在 Google 赞助的 CodeLab Davis 项目中构建简历与职位描述语义匹配系统。",
-      "在 GCP Cloud Run 上设计并部署了处理大规模候选人档案的云原生 NLP 服务。",
-      "与跨职能学生工程团队在敏捷冲刺环境中协作完成。",
-    ],
-  },
-  tags: ["Python", "GCP Cloud Run", "NLP", "Google Cloud"],
-  link: "https://codelabdavis.com",
-  linkLabel: "codelabdavis.com",
-};
 
 const copy = (lang: Lang, en: string, zh: string) => (lang === "zh" ? zh : en);
 
@@ -461,7 +754,6 @@ function App() {
   const [lang, setLang] = useState<Lang>("en");
   const [activeNav, setActiveNav] = useState("top");
   const [activeProject, setActiveProject] = useState<number | null>(null);
-  const [codelabOpen, setCodelabOpen] = useState(false);
   const bgCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const planetCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const planetCardRef = useRef<HTMLDivElement | null>(null);
@@ -473,15 +765,14 @@ function App() {
   const tickerItems = useMemo(() => [...INTERESTS, ...INTERESTS], []);
 
   useEffect(() => {
-    document.body.style.overflow = (activeProject === null && !codelabOpen) ? "" : "hidden";
+    document.body.style.overflow = activeProject === null ? "" : "hidden";
     return () => { document.body.style.overflow = ""; };
-  }, [activeProject, codelabOpen]);
+  }, [activeProject]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveProject(null);
-        setCodelabOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -489,7 +780,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["top", "contact", "skills", "projects"];
+    const sectionIds = ["top", "contact", "skills", "experience", "projects"];
 
     const updateActiveSection = () => {
       // Skip while a nav click is still scrolling — prevents flicker
@@ -509,7 +800,7 @@ function App() {
 
   useEffect(() => {
     window.lucide?.createIcons();
-  }, [lang, activeProject, codelabOpen]);
+  }, [lang, activeProject]);
 
   useEffect(() => {
     const canvas = bgCanvasRef.current;
@@ -713,11 +1004,12 @@ function App() {
 
       <aside className="sidebar">
         <nav className="sidebar-nav">
-          {(["top", "contact", "skills", "projects"] as const).map((id, i) => {
+          {(["top", "contact", "skills", "experience", "projects"] as const).map((id, i) => {
             const meta = [
               { icon: "home", label: "Home" },
               { icon: "mail", label: "Contact" },
               { icon: "code-2", label: "Skills" },
+              { icon: "briefcase", label: "Experience" },
               { icon: "layers", label: "Projects" },
             ][i];
             return (
@@ -754,21 +1046,21 @@ function App() {
             <div>
               <div className="hero-avail">
                 <span className="dot" />
-                <span>{copy(lang, "Open to software engineering internships and new grad roles", "开放软件工程实习和校招岗位机会")}</span>
+                <span>{copy(lang, "Open to new grad SWE roles · Dec 2026", "开放 2026 届校招软件工程岗位 · 2026 年 12 月毕业")}</span>
               </div>
               <h1 className="hero-name">
                 Runling <span className="aw">Li</span>
               </h1>
               <div className="hero-sub">
-                <span>{copy(lang, "ML-Focused Software Engineer", "偏机器学习方向的软件工程师")}</span>
+                <span>{copy(lang, "Backend & LLM Agent Engineer", "后端与 LLM Agent 工程师")}</span>
                 <span className="cursor" />
               </div>
             </div>
             <p className="hero-bio">
               {copy(
                 lang,
-                "I'm a UC Davis CS student building production-grade systems — from a Java Spring Boot community platform live at lingocafe.online and hybrid RAG pipelines, to an iOS campus app published on the App Store. I care about retrieval quality, backend architecture, and user experience in equal measure.",
-                "我是 UC Davis 计算机科学学生，构建生产级系统——从已上线 lingocafe.online 的 Java Spring Boot 社区平台、混合 RAG 管道，到已上架 App Store 的校园 iOS 应用。我同等重视检索质量、后端架构和用户体验。",
+                "I'm a UC Davis CS senior (graduating Dec 2026) who builds backend systems and LLM applications: a high-concurrency Java Spring Boot community platform live at lingocafe.online, RAG pipelines, an iOS app on the App Store, and a job-search agent of my own that runs across iPhone, Mac and a cloud server. I currently work as a student software developer at UC Davis IET.",
+                "我是 UC Davis 计算机科学大四学生（2026 年 12 月毕业），做后端系统和 LLM 应用：已上线 lingocafe.online 的高并发 Java Spring Boot 社区平台、RAG 系统、已上架 App Store 的 iOS 应用，以及一套横跨 iPhone、Mac 和云服务器的个人求职 agent。目前在 UC Davis IET 担任学生软件开发。",
               )}
             </p>
             <div className="hero-cta">
@@ -799,7 +1091,7 @@ function App() {
                 tone={row.tone}
                 title={row.title[lang]}
                 subtitle={row.subtitle[lang]}
-                onClick={row.modal ? () => setCodelabOpen(true) : undefined}
+                onClick={row.modal ? () => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }) : undefined}
               />
             ))}
           </div>
@@ -819,14 +1111,14 @@ function App() {
               />
             </div>
             <div className="about-foot">
-              // gpa: 3.78/4.0 · {copy(lang, "engineering gpa: 3.97", "工程 GPA：3.97")}
+              // gpa: 3.80/4.0 · {copy(lang, "engineering gpa: 3.97", "工程 GPA：3.97")}
             </div>
           </div>
 
           <div className="card card-contact hov" id="contact">
             <div>
               <div className="ctact-title">{copy(lang, "Let's build useful AI products.", "一起做真正有用的 AI 产品。")}</div>
-              <div className="ctact-sub">{copy(lang, "Open to software engineering, ML, and product-minded roles.", "开放软件工程、机器学习和偏产品方向的岗位机会。")}</div>
+              <div className="ctact-sub">{copy(lang, "Open to backend, LLM / agent and full-stack engineering roles.", "开放后端、LLM / Agent 和全栈工程岗位。")}</div>
             </div>
             <div className="clinks">
               <a href="mailto:runlingli10@gmail.com" className="clink">
@@ -862,7 +1154,9 @@ function App() {
                   ["Spring Security", false],
                   ["FastAPI", false],
                   ["Flask", false],
+                  ["Go", false],
                   ["MySQL", false],
+                  ["PostgreSQL", false],
                   ["Redis", false],
                   ["Kafka", false],
                   ["Elasticsearch", false],
@@ -870,13 +1164,15 @@ function App() {
               />
               <SkillGroup
                 lang={lang}
-                labelEn="AI / Search"
-                labelZh="AI / 搜索"
+                labelEn="LLM / Agents"
+                labelZh="LLM / Agent"
                 items={[
                   ["RAG", true],
                   ["Hybrid Retrieval", true],
-                  ["LlamaIndex", true],
-                  ["LangGraph", false],
+                  ["LangGraph", true],
+                  ["Claude Code", false],
+                  ["LiteLLM", false],
+                  ["LlamaIndex", false],
                   ["Qdrant", false],
                   ["pgvector", false],
                   ["Spring AI", false],
@@ -890,14 +1186,43 @@ function App() {
                 items={[
                   ["React", true],
                   ["TypeScript", true],
+                  ["SwiftUI", false],
                   ["Docker", false],
+                  ["GitHub Actions", false],
+                  ["Traefik", false],
                   ["GCP Cloud Run", false],
                   ["Cloud SQL", false],
-                  ["Canal", false],
-                  ["MyBatis", false],
+                  ["Linux", false],
                   ["Git", false],
                 ]}
               />
+            </div>
+          </div>
+
+          <div className="exp-section" id="experience">
+            <div className="proj-hdr">
+              <span className="proj-hdr-lbl">{copy(lang, "// experience", "// 经历")}</span>
+              <div className="proj-hdr-line" />
+              <span className="proj-hdr-count">{EXPERIENCES.length}</span>
+            </div>
+            <div className="exp-list">
+              {EXPERIENCES.map((exp) => (
+                <div key={exp.org.en} className="card exp-card hov">
+                  <div className="exp-head">
+                    <div>
+                      <div className="exp-role">{exp.role[lang]}</div>
+                      <div className="exp-org">{exp.org[lang]}</div>
+                    </div>
+                    <div className="exp-period">{exp.period[lang]}</div>
+                  </div>
+                  <ul className="exp-bullets">
+                    {exp.bullets[lang].map((b, i) => <li key={i}>{b}</li>)}
+                  </ul>
+                  <div className="ptags">
+                    {exp.stack.map((tag) => <span key={tag} className="ptag">{tag}</span>)}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -928,10 +1253,10 @@ function App() {
             <div className="proj-hdr">
               <span className="proj-hdr-lbl">{copy(lang, "// projects", "// 项目")}</span>
               <div className="proj-hdr-line" />
-              <span className="proj-hdr-count">{PROJECTS.length}</span>
+              <span className="proj-hdr-count">{PROJECTS.filter((p) => !p.minor).length}</span>
             </div>
             <div className="proj-grid">
-              {PROJECTS.map((project, index) => (
+              {PROJECTS.map((project, index) => project.minor ? null : (
                 <button type="button" key={project.name.en} className="card card-proj" onClick={() => setActiveProject(index)}>
                   <ProjectPreview project={project} index={index} />
                   <div className="pbody">
@@ -955,6 +1280,39 @@ function App() {
                     <div className="pcta">
                       <LucideIcon name="mouse-pointer-click" size={11} />
                       <span>{copy(lang, "View details", "查看详情")}</span>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="proj-section more-section">
+            <div className="proj-hdr">
+              <span className="proj-hdr-lbl">{copy(lang, "// more builds", "// 更多作品")}</span>
+              <div className="proj-hdr-line" />
+              <span className="proj-hdr-count">{PROJECTS.filter((p) => p.minor).length}</span>
+            </div>
+            <div className="proj-grid">
+              {PROJECTS.map((project, index) => !project.minor ? null : (
+                <button type="button" key={project.name.en} className="card card-proj card-mini" onClick={() => setActiveProject(index)}>
+                  <div className="pbody">
+                    <div className="ptop">
+                      <div className="picon" style={{ background: project.iconBackground }}>
+                        <LucideIcon name={project.icon} size={18} style={{ color: project.iconColor }} />
+                      </div>
+                      <span className="parrow">
+                        <LucideIcon name="arrow-up-right" size={17} />
+                      </span>
+                    </div>
+                    <div className="pname">{project.name[lang]}</div>
+                    <div className="pdesc">{project.summary[lang]}</div>
+                    <div className="ptags">
+                      {project.tags.slice(0, 3).map((tag) => (
+                        <span key={tag} className="ptag">
+                          {tag}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </button>
@@ -1018,45 +1376,6 @@ function App() {
         </div>
       </main>
 
-      <div className={`modal-bd ${codelabOpen ? "open" : ""}`} onClick={(e) => e.target === e.currentTarget && setCodelabOpen(false)}>
-        {codelabOpen && (
-          <div className="modal">
-            <div className="modal-prev">
-              <img src={CODELAB_EXP.previewImg} alt="CodeLab Davis" loading="lazy" className="modal-prev-img" />
-            </div>
-            <div className="mbody">
-              <div className="mtop">
-                <div className="micon-title">
-                  <div className="micon" style={{ background: "oklch(.92 .04 290)" }}>
-                    <LucideIcon name="cpu" size={22} style={{ color: "oklch(.40 .12 290)", display: "flex" }} />
-                  </div>
-                  <div>
-                    <div className="mtitle">{CODELAB_EXP.title[lang]}</div>
-                    <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>{CODELAB_EXP.role[lang]}</div>
-                  </div>
-                </div>
-                <button type="button" className="mclose" onClick={() => setCodelabOpen(false)}>
-                  <LucideIcon name="x" size={15} />
-                </button>
-              </div>
-              <ul className="mdesc-list">
-                {CODELAB_EXP.description[lang].map((point, i) => <li key={i}>{point}</li>)}
-              </ul>
-              <div className="ms-title">{copy(lang, "Tech Stack", "技术栈")}</div>
-              <div className="mtags">
-                {CODELAB_EXP.tags.map((tag) => <span key={tag} className="mtag">{tag}</span>)}
-              </div>
-              <div className="ms-title">{copy(lang, "Links", "链接")}</div>
-              <div className="mlinks">
-                <a href={CODELAB_EXP.link} className="mlink pri" target="_blank" rel="noreferrer">
-                  <LucideIcon name="external-link" size={13} />
-                  {CODELAB_EXP.linkLabel}
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
 
       <div className={`modal-bd ${modalProject ? "open" : ""}`} onClick={(event) => event.target === event.currentTarget && setActiveProject(null)}>
         {modalProject ? (
@@ -1087,7 +1406,7 @@ function App() {
                   </span>
                 ))}
               </div>
-              <div className="ms-title">{copy(lang, "Links", "链接")}</div>
+              {(modalProject.github || modalProject.demo) && <div className="ms-title">{copy(lang, "Links", "链接")}</div>}
               <div className="mlinks">
                 {modalProject.github ? (
                   <a href={modalProject.github} className="mlink sec" target="_blank" rel="noreferrer">
@@ -1241,8 +1560,8 @@ function ProjectPreview({ project, index }: { project: Project; index: number })
         <rect width="100%" height="100%" fill={`url(#${patternId})`} />
         <rect width="100%" height="100%" fill={project.surface.replace(")", " / 0.45)")} />
       </svg>
-      <div className="pprev-lbl" style={{ color: project.labelColor, fontSize: "10px" }}>
-        [ screenshot / demo ]
+      <div className="pprev-lbl" style={{ color: project.labelColor, fontSize: "13px", letterSpacing: ".04em" }}>
+        {project.name.en}
       </div>
     </div>
   );
@@ -1268,7 +1587,7 @@ function ModalPreview({ project, index }: { project: Project; index: number }) {
         <rect width="100%" height="100%" fill={project.surface.replace(")", "/0.5)")} />
       </svg>
       <div className="modal-prev-lbl" style={{ color: project.labelColor }}>
-        [ screenshot / demo ]
+        {project.name.en}
       </div>
     </>
   );
