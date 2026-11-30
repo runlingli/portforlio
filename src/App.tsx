@@ -34,11 +34,14 @@ type Project = {
 };
 
 type Experience = {
+  hue: number;
+  short: Record<Lang, string>;
   role: Record<Lang, string>;
   org: Record<Lang, string>;
   period: Record<Lang, string>;
+  stats: { value: string; label: Record<Lang, string> }[];
   stack: string[];
-  bullets: Record<Lang, string[]>;
+  bullets: Record<Lang, [string, string][]>;
 };
 
 type InfoRow = {
@@ -60,7 +63,7 @@ const PROJECTS: Project[] = [
     patternRotation: "rotate(30)",
     name: { en: "LingoCafe", zh: "LingoCafe" },
     summary: {
-      en: "A language learning community platform with SMS auth, distributed counters, AI-powered feed, and full-text search — live at lingocafe.online.",
+      en: "A language learning community platform with SMS auth, distributed counters, AI-powered feed, and full-text search, live at lingocafe.online.",
       zh: "语言学习社区平台，含短信登录、分布式计数器、AI Feed 和全文搜索，已上线 lingocafe.online。",
     },
     description: {
@@ -81,6 +84,69 @@ const PROJECTS: Project[] = [
     github: "https://github.com/runlingli/LingoCafe",
     demo: "https://lingocafe.online",
     previewImgs: [_p("lingocafe1.png"), _p("lingocafe2.png"), _p("lingocafe3.png")],
+  },
+  {
+    icon: "bot",
+    iconBackground: "oklch(.92 .05 160)",
+    iconColor: "oklch(.40 .12 160)",
+    surface: "oklch(.92 .04 160)",
+    surfaceAccent: "oklch(.87 .055 160)",
+    labelColor: "oklch(.45 .08 160)",
+    patternRotation: "rotate(30)",
+    name: { en: "EvoAgent", zh: "EvoAgent" },
+    summary: {
+      en: "A self-evolving PR governance agent: specialist agents review pull requests, and failure cases feed back into new prompt and skill versions that ship only after evaluation.",
+      zh: "自我进化的 PR 治理 Agent：多个专职 agent 审查 PR，误报、漏报等失败案例回流生成新的 prompt 与 skill 版本，评测通过后才启用。",
+    },
+    description: {
+      en: ["Agent runtime harness: task state, execution budget, node retries, persisted checkpoints, cancellation and resume, all traced into a replayable execution chain.", "Security, Reliability, LLM and dynamic-Skill agents share one Finding/Evidence structure for dedup, conflict arbitration and confidence calibration.", "Evaluated on 100 controlled PR diffs (40 risky, 60 clean, validation/holdout split by repo): versus a single-agent baseline, risk-detection F1 rose from 71.4% to 82.5% and high-risk recall from 84.2% to 94.7%.", "GitHub App webhooks and isolated-branch auto-fix on Redis Streams (ACK, worker lease, retry, dead-letter), instrumented with OpenTelemetry and Prometheus; 27 automated tests passing."],
+      zh: ["Agent 运行时 harness：统一管理任务状态、执行预算、节点重试、持久化 checkpoint、取消与恢复，全部记录成可回放的执行链路。", "Security、Reliability、LLM 和动态 Skill 四类 agent 共用统一的 Finding/Evidence 结构，用于去重、冲突仲裁和置信度校准。", "在 100 个受控 PR diff（40 个有风险、60 个干净，按仓库划分验证集/保留集）上评测：相比单 agent 基线，风险识别 F1 从 71.4% 提升到 82.5%，高风险召回率从 84.2% 提升到 94.7%。", "基于 Redis Streams（ACK、worker 租约、重试、死信队列）接入 GitHub App webhook 和隔离分支自动修复，用 OpenTelemetry 与 Prometheus 做可观测性；27 个自动化测试全部通过。"],
+    },
+    tags: ["Python", "Multi-Agent", "Redis Streams", "PostgreSQL", "OpenTelemetry", "Docker"],
+    github: "https://github.com/runlingli/EvoAgent",
+    demo: null,
+  },
+  {
+    icon: "shopping-cart",
+    iconBackground: "oklch(.92 .05 80)",
+    iconColor: "oklch(.40 .12 80)",
+    surface: "oklch(.92 .04 80)",
+    surfaceAccent: "oklch(.87 .055 80)",
+    labelColor: "oklch(.45 .08 80)",
+    patternRotation: "rotate(30)",
+    name: { en: "CommerceCare", zh: "CommerceCare" },
+    summary: {
+      en: "A six-agent after-sales platform for cross-border e-commerce, with policy checks, human approval and a full trace for every run.",
+      zh: "跨境电商售后多 agent 平台：六个 agent 分工协作，带政策校验、人工审批，每次运行都有完整轨迹。",
+    },
+    description: {
+      en: ["Router, Product, Order, After-sales, Complaint and Verifier agents route each request by intent, order context and risk level.", "Every request gets a runId recording intent, confidence, risk level, cited evidence and step trace, ending as RESOLVED, WAITING_APPROVAL or WAITING_HUMAN.", "On a 150-sample harness (normal, boundary and adversarial cases), Router/Verifier iterations lifted intent accuracy from 72.6% to 96.2% and end-to-end task success from 63.3% to 92.5%.", "Next.js ops console with 5 pages on Cloudflare Workers; sessions, agent runs, approvals and audit logs persisted in Cloudflare D1."],
+      zh: ["Router、Product、Order、After-sales、Complaint、Verifier 六个 agent，按用户意图、订单上下文和风险等级分流每个请求。", "每个请求分配一个 runId，记录意图、置信度、风险等级、引用证据和逐步轨迹，最终落到 RESOLVED、WAITING_APPROVAL 或 WAITING_HUMAN。", "在 150 条样本（正常、边界、对抗各 50 条）上评测：迭代 Router/Verifier 后，意图准确率从 72.6% 提升到 96.2%，端到端任务成功率从 63.3% 提升到 92.5%。", "Next.js 运营后台共 5 个页面，部署在 Cloudflare Workers；会话、agent 运行记录、审批和审计日志存在 Cloudflare D1。"],
+    },
+    tags: ["TypeScript", "Multi-Agent", "Cloudflare Workers", "Cloudflare D1", "Next.js", "React"],
+    github: "https://github.com/runlingli/CommerceCare",
+    demo: null,
+  },
+  {
+    icon: "heart-handshake",
+    iconBackground: "oklch(.92 .05 300)",
+    iconColor: "oklch(.40 .12 300)",
+    surface: "oklch(.92 .04 300)",
+    surfaceAccent: "oklch(.87 .055 300)",
+    labelColor: "oklch(.45 .08 300)",
+    patternRotation: "rotate(30)",
+    name: { en: "MindBridge", zh: "MindBridge" },
+    summary: {
+      en: "A campus mental-health platform where a supervisor agent coordinates six specialist agents, with a QLoRA-tuned Qwen2.5 model for risk recognition.",
+      zh: "校园心理健康平台：主管 agent 协调六个专职 agent，用 QLoRA 微调的 Qwen2.5 识别心理风险。",
+    },
+    description: {
+      en: ["Spring Boot + Spring AI with dual models (local Ollama and OpenAI), WebFlux SSE streaming chat, Chroma RAG and a MemoryAgent for persistent context.", "Fine-tuned Qwen2.5 with QLoRA on the PsychQA counseling dataset, reaching 90% accuracy in student risk recognition.", "File, email and report tools exposed as MCP services; a RiskGuardianAgent flags high-risk students and alerts counselors through Spring Mail.", "Spring Security RBAC separates admin and student data; the full stack deploys with Docker Compose."],
+      zh: ["Spring Boot + Spring AI 双模型调度（本地 Ollama 与 OpenAI），WebFlux SSE 流式对话，Chroma 做 RAG，MemoryAgent 持久化上下文。", "在 PsychQA 心理咨询数据集上用 QLoRA 微调 Qwen2.5，学生心理风险识别准确率达到 90%。", "把文件、邮件和报告工具封装成 MCP 服务；RiskGuardianAgent 识别高风险学生，并通过 Spring Mail 提醒心理老师。", "Spring Security RBAC 隔离管理员与学生数据；整套服务用 Docker Compose 一键部署。"],
+    },
+    tags: ["Java", "Spring AI", "WebFlux", "MCP", "Chroma", "Qwen2.5"],
+    github: "https://github.com/runlingli/MindBridge",
+    demo: null,
   },
   {
     icon: "briefcase",
@@ -121,18 +187,18 @@ const PROJECTS: Project[] = [
     patternRotation: "rotate(-45)",
     name: { en: "Aconn", zh: "Aconn" },
     summary: {
-      en: "UC Davis campus social app on the App Store — cut search latency from >30s to <3s with hybrid RAG, DeepSeek intent parsing, and ~85% infra cost reduction.",
-      zh: "已上架 App Store 的 UC Davis 校园社交应用——混合 RAG + DeepSeek 意图解析，搜索延迟从 30 秒降至 3 秒，基础设施成本降低约 85%。",
+      en: "UC Davis campus social app on the App Store; cut search latency from >30s to <3s with hybrid RAG, DeepSeek intent parsing, and ~85% infra cost reduction.",
+      zh: "已上架 App Store 的 UC Davis 校园社交应用：混合 RAG + DeepSeek 意图解析，搜索延迟从 30 秒降至 3 秒，基础设施成本降低约 85%。",
     },
     description: {
       en: [
-        "Replaced Voyage AI (rate-limited, 3 RPM) with locally-served bge-small; DeepSeek LLM intent parsing for query routing; async SSE — latency >30s → <3s.",
+        "Replaced Voyage AI (rate-limited, 3 RPM) with locally-served bge-small; DeepSeek LLM intent parsing for query routing; async SSE; latency >30s → <3s.",
         "Scraped 10+ UC Davis dept sites via Cloudflare bypass; pgvector HNSW fusing tsvector (×1.9) + cosine (×1.35); P@5 = 1.00, R@10 = 1.00 vs 0.80/0.50 baseline.",
         "Cloud Run → Cloud SQL via Unix domain socket (eliminated 120s TCP hang); weekly Cloud Scheduler pipeline, idempotent Datastore sync; ~85% infra cost reduction.",
         "Published to App Store.",
       ],
       zh: [
-        "用本地 bge-small 替代限流 Voyage AI；DeepSeek 意图解析路由查询；异步 SSE——延迟从 30 秒降至 3 秒。",
+        "用本地 bge-small 替代限流 Voyage AI；DeepSeek 意图解析路由查询；异步 SSE，延迟从 30 秒降至 3 秒。",
         "绕过 Cloudflare 抓取 10+ UC Davis 部门网站；pgvector HNSW 融合 tsvector（×1.9）+ 余弦（×1.35）；P@5=1.00，R@10=1.00。",
         "Cloud Run → Cloud SQL Unix socket 消除 120 秒 TCP 超时；Cloud Scheduler 每周内容管道 + 幂等 Datastore 同步；基础设施成本降低约 85%。",
         "已上架 App Store。",
@@ -160,7 +226,7 @@ const PROJECTS: Project[] = [
       en: [
         "Hybrid Retrieval: BM25 + dense vector with RRF fusion and CrossEncoder reranking for sparse IRS terminology; FastAPI + Qdrant + LangGraph orchestration.",
         "LLM Critic: LLM-based sufficiency evaluator replaces hard confidence threshold; query-rewrite retry loop with structured refusal for out-of-scope requests.",
-        "Evaluation: RAGAS-validated — faithfulness 0.89, relevancy 0.92, context recall 0.87; page-level IRS citations via PyMuPDF.",
+        "Evaluation: RAGAS-validated: faithfulness 0.89, relevancy 0.92, context recall 0.87; page-level IRS citations via PyMuPDF.",
       ],
       zh: [
         "混合检索：BM25 + 向量检索通过 RRF 融合和 CrossEncoder 重排处理 IRS 稀疏术语；FastAPI + Qdrant + LangGraph 编排。",
@@ -171,6 +237,7 @@ const PROJECTS: Project[] = [
     tags: ["Python", "LlamaIndex", "Qdrant", "LangGraph", "FastAPI", "RAGAS"],
     github: "https://github.com/runlingli/TaxCounsel",
     demo: null,
+    minor: true,
   },
   {
     icon: "building-2",
@@ -200,6 +267,7 @@ const PROJECTS: Project[] = [
     tags: ["Go", "RabbitMQ", "PostgreSQL", "MongoDB", "Redis", "Docker"],
     github: "https://github.com/runlingli/TinyRent",
     demo: null,
+    minor: true,
   },
   {
     icon: "scale",
@@ -229,6 +297,7 @@ const PROJECTS: Project[] = [
     tags: ["Python", "FastAPI", "LiteLLM", "PostgreSQL", "React", "TypeScript"],
     github: "https://github.com/runlingli/Prompt_evaluation_platform",
     demo: null,
+    minor: true,
   },
   {
     icon: "recycle",
@@ -376,75 +445,42 @@ const PROJECTS: Project[] = [
 
 const EXPERIENCES: Experience[] = [
   {
+    hue: 198,
+    short: { en: "UC Davis IET", zh: "UC Davis IET" },
     role: { en: "Student Software Developer", zh: "学生软件开发" },
-    org: { en: "UC Davis Information & Educational Technology · MyInfoVault", zh: "UC Davis 信息与教育技术部（IET）· MyInfoVault" },
-    period: { en: "Sep 2026 – Present", zh: "2026.09 – 至今" },
-    stack: ["Java", "JSP/JSTL", "JavaScript", "jQuery", "MariaDB", "Tomcat 9", "Maven"],
+    org: { en: "Information & Educational Technology · MyInfoVault", zh: "信息与教育技术部 · MyInfoVault" },
+    period: { en: "Sep 2026 - Present", zh: "2026.09 - 至今" },
+    stats: [{ value: "~15,000", label: { en: "users on the faculty review system", zh: "名教职评审系统用户" } }, { value: "AI + OCR", label: { en: "CV extraction pipeline", zh: "简历提取流程" } }],
+    stack: ["Java", "Spring MVC", "JSP/JSTL", "JavaScript", "jQuery", "MariaDB", "Tomcat 9", "OpenAI API", "Python"],
     bullets: {
-      en: [
-        "Traced a production save failure through browser console, Apache and Tomcat logs, and MariaDB to an enum value the application sent but the deployed schema never received, a rename shipped without a migration; fixed it at the application layer and documented the constraint inline.",
-        "Restored column sorting on the user dashboard by migrating a 400-line legacy JSP onto the project's shared page tag and initializing the DataTables plugin from a dedicated module.",
-        "Surfaced blocking issues outside assigned scope: a CI pipeline failing on every branch due to an end-of-life base image, and four errors in the developer onboarding guide that were adopted into team documentation.",
-      ],
-      zh: [
-        "沿浏览器控制台、Apache 与 Tomcat 日志、MariaDB 逐层排查一个线上保存失败，定位到应用发送的枚举值在已部署的表结构中不存在（改名时漏了数据库迁移）；在应用层修复并在代码中注明约束。",
-        "把一个 400 行的旧 JSP 迁移到项目统一的页面标签，并在独立模块中初始化 DataTables，恢复了用户面板的列排序。",
-        "主动报告职责范围外的阻塞问题：因基础镜像停止维护导致所有分支 CI 失败；以及开发者入职文档中的四处错误，已被团队采纳修正。",
-      ],
+      en: [["AI-assisted CV import", "PDF and Word upload and review workflows that replace manual record-by-record entry: users inspect, correct and confirm AI-extracted academic records before import."], ["Structured extraction", "OpenAI extraction in Java/Spring MVC turns unstructured CVs into validated records mapped to publication, grant, teaching and service categories."], ["Scanned-PDF handling", "Python preprocessing, PyMuPDF text checks and PyMuPDF4LLM OCR, tested across layouts and scan quality to fix omissions, misclassifications and import failures."], ["Production debugging", "Traced a save failure through the browser, Apache/Tomcat logs and MariaDB to an enum rename shipped without a schema migration; corrected the values and documented the constraint."], ["Server-side authorization", "Permission checks before mutation and filtered assignable roles block unauthorized user-category changes instead of trusting client-side controls."], ["Approval digests", "Combined VP Office, Post Senate and Post Appeal queues with batched SQL, arrival-time ordering, review links and timezone-aware scheduling."]],
+      zh: [["AI 简历导入", "开发 PDF 与 Word 简历上传和审核流程，取代逐条手工录入：用户在导入前查看、修改并确认 AI 提取出的学术记录。"], ["结构化提取", "在 Java/Spring MVC 中接入 OpenAI 提取，把非结构化简历转成经过校验的记录，映射到论文、经费、教学和服务等类别。"], ["扫描件处理", "用 Python 预处理、PyMuPDF 文本检测和 PyMuPDF4LLM OCR 处理扫描页，在不同排版和扫描质量下解决漏提、分类错误和导入失败。"], ["线上排错", "沿浏览器、Apache/Tomcat 日志和 MariaDB 排查一个保存失败，定位到枚举改名时漏了数据库迁移；修正取值并在代码中注明约束。"], ["服务端权限", "修改前加入服务端权限校验并过滤可分配角色，阻止越权修改用户类别，不再只依赖前端控制。"], ["审批摘要", "合并 VP Office、Post Senate 和 Post Appeal 三个队列，使用批量 SQL、按到达时间排序、附审核链接，并按时区定时发送。"]],
     },
   },
   {
+    hue: 280,
+    short: { en: "TCR · Remote", zh: "TCR · 远程" },
     role: { en: "Software Engineer Intern", zh: "软件工程实习生" },
-    org: { en: "Technical Consulting & Research, Inc. (TCR) · Remote", zh: "Technical Consulting & Research, Inc.（TCR）· 远程" },
-    period: { en: "Jul 2026 – Sep 2026", zh: "2026.07 – 2026.09" },
-    stack: ["Python", "Flask", "React", "JavaScript", "PostgreSQL"],
+    org: { en: "Technical Consulting & Research, Inc.", zh: "Technical Consulting & Research, Inc." },
+    period: { en: "Jul 2026 - Sep 2026", zh: "2026.07 - 2026.09" },
+    stats: [{ value: "33", label: { en: "SQL tables designed", zh: "张数据表" } }, { value: "~300", label: { en: "compliance cases to date", zh: "个合规案例" } }],
+    stack: ["Python", "Flask", "React", "JavaScript", "PostgreSQL", "Jinja"],
     bullets: {
-      en: [
-        "Developed prototype web applications with role-based access control, single sign-on across applications, and privileged/unprivileged account separation; React front end, Flask + PostgreSQL back end.",
-        "Built and refactored a Flask cybersecurity compliance-assessment platform (framework assessments with versioning, evidence linking, POA&M tracking, PDF/DOCX/CSV reports), moving a monolithic app.py into modular Blueprints plus a services layer.",
-        "Worked across the SDLC and presented weekly progress and roadmap in reviews with the CEO and VP of Engineering.",
-      ],
-      zh: [
-        "开发带角色权限控制（RBAC）、跨应用单点登录、特权/非特权账号分离的原型 Web 应用；前端 React，后端 Flask + PostgreSQL。",
-        "开发并重构一个 Flask 网络安全合规评估平台（带版本的框架评估、证据关联、POA&M 跟踪、PDF/DOCX/CSV 报告），把单体 app.py 拆成模块化 Blueprints 加 service 层。",
-        "参与完整开发流程，每周在 CEO 与工程副总裁参加的评审会上汇报进展与路线图。",
-      ],
+      en: [["Data model", "Designed the schema for a cybersecurity compliance platform, linking assessments, framework controls, evidence, remediation plans and reports."], ["Platform refactor", "Built and refactored the Flask assessment platform (versioned assessments, evidence linking, POA&M tracking, PDF/DOCX/CSV reports), splitting a monolithic app.py into Blueprints plus a services layer."], ["Full SDLC", "From requirements to testing and docs; presented weekly progress and roadmap to the CEO and VP of Engineering."]],
+      zh: [["数据建模", "为网络安全合规平台设计数据库结构，关联评估、框架控制项、证据、整改计划和报告。"], ["平台重构", "开发并重构 Flask 评估平台（带版本的评估、证据关联、POA&M 跟踪、PDF/DOCX/CSV 报告），把单体 app.py 拆成 Blueprints 加 service 层。"], ["完整开发流程", "从需求到测试和文档全程参与，每周向 CEO 与工程副总裁汇报进展与路线图。"]],
     },
   },
   {
-    role: { en: "Software Engineer", zh: "软件工程师" },
-    org: { en: "UC Davis CodeLab × Google · Google Careers platform", zh: "UC Davis CodeLab × Google · Google Careers 平台" },
-    period: { en: "Jan 2026 – Jun 2026", zh: "2026.01 – 2026.06" },
+    hue: 150,
+    short: { en: "CodeLab × Google", zh: "CodeLab × Google" },
+    role: { en: "Contract Software Engineer", zh: "合约软件工程师" },
+    org: { en: "Google Careers site", zh: "Google Careers 网站" },
+    period: { en: "Jan 2026 - Jun 2026", zh: "2026.01 - 2026.06" },
+    stats: [{ value: "139", label: { en: "real Google jobs matched", zh: "个真实 Google 岗位" } }, { value: "20 to 50×", label: { en: "faster PDF parsing", zh: "PDF 解析提速" } }],
     stack: ["Python", "FastAPI", "Pydantic", "pytest", "Docker", "GCP Cloud Run", "Next.js", "TypeScript"],
     bullets: {
-      en: [
-        "Wrapped the team's resume-to-job recommender in a FastAPI service with 5 endpoints (text and PDF matching, skill and location suggestions, health), replacing the 100-job mock with the real 139-job Google catalog.",
-        "Containerized the service for GCP Cloud Run, replaced sys.path hacks with a pyproject.toml install, and added 10 smoke tests covering every endpoint and its 400/413/422 error paths.",
-        "Built the Mountain View locations page from Figma in Next.js + TypeScript, with a reusable auto-scroll carousel, video player, interactive map card and mobile layout.",
-        "Benchmarked pymupdf4llm against Docling for resume PDF-to-text (20 to 50× faster, cleaner output) and wrote the FastAPI vs. Flask and Cloud Run cost analysis.",
-      ],
-      zh: [
-        "把团队的简历-岗位推荐模型封装成 FastAPI 服务，共 5 个接口（文本与 PDF 匹配、技能与地点建议、健康检查），用真实的 139 个 Google 岗位替换了 100 条模拟数据。",
-        "为 GCP Cloud Run 做容器化，用 pyproject.toml 安装替代 sys.path 拼接，并补了 10 个冒烟测试，覆盖所有接口及 400/413/422 错误路径。",
-        "按 Figma 用 Next.js + TypeScript 实现 Mountain View 地点页面，含可复用的自动滚动轮播、视频播放器、交互地图卡片和移动端布局。",
-        "对比 pymupdf4llm 与 Docling 的简历 PDF 转文本效果（快 20 到 50 倍、输出更干净），并完成 FastAPI 与 Flask、Cloud Run 成本的分析。",
-      ],
-    },
-  },
-  {
-    role: { en: "Software Engineer Intern", zh: "软件工程实习生" },
-    org: { en: "Lianqing Power Technology Co. · Chongqing, China", zh: "Lianqing Power Technology Co. · 中国重庆" },
-    period: { en: "Jun 2025 – Sep 2025", zh: "2025.06 – 2025.09" },
-    stack: ["Java", "Python", "FAISS", "OpenAI API"],
-    bullets: {
-      en: [
-        "Developed CRUD REST APIs in Java for the medical device product catalog and cart management.",
-        "Built a RAG Q&A assistant over device specification PDFs with FAISS and embeddings, so staff could query technical documentation in natural language and get answers with citations.",
-      ],
-      zh: [
-        "用 Java 开发医疗器械产品目录与购物车的 CRUD REST 接口。",
-        "基于 FAISS 与向量嵌入，为设备规格书 PDF 搭建 RAG 问答助手，员工可用自然语言查询技术文档并得到带出处的回答。",
-      ],
+      en: [["Recommender API", "Wrapped the team's resume-to-job recommender in a FastAPI service with 5 endpoints, returning match reasons, seniority and skill overlap."], ["Cloud Run delivery", "Containerized the service, replaced sys.path hacks with a pyproject.toml install, and added 10 smoke tests covering every endpoint and its 400/413/422 paths."], ["Frontend from Figma", "Built the Mountain View locations page in Next.js + TypeScript with a reusable auto-scroll carousel, video player, map card and mobile layout."], ["Parsing benchmark", "Compared pymupdf4llm with Docling for resume PDF-to-text and wrote the FastAPI vs. Flask and Cloud Run cost analysis."]],
+      zh: [["推荐服务", "把团队的简历-岗位推荐模型封装成 FastAPI 服务，共 5 个接口，返回匹配理由、职级和技能重合度。"], ["部署上云", "为 Cloud Run 容器化，用 pyproject.toml 安装替代 sys.path 拼接，补了 10 个冒烟测试，覆盖所有接口及 400/413/422 错误路径。"], ["按 Figma 实现前端", "用 Next.js + TypeScript 实现 Mountain View 地点页面，含可复用的自动滚动轮播、视频播放器、地图卡片和移动端布局。"], ["解析方案对比", "对比 pymupdf4llm 与 Docling 的简历 PDF 转文本效果，并完成 FastAPI 与 Flask、Cloud Run 成本分析。"]],
     },
   },
 ];
@@ -456,6 +492,8 @@ const INTERESTS = [
   "Elasticsearch full-text search",
   "RAG pipelines",
   "LLM agents & tool use",
+  "Agent harness & evaluation",
+  "MCP servers",
   "LLM evaluation with RAGAS",
   "GCP Cloud Run & Cloud SQL",
   "React + TypeScript",
@@ -474,7 +512,7 @@ const STATUS_ROWS: InfoRow[] = [
     icon: "cpu",
     tone: "p",
     title: { en: "Student Software Developer · UC Davis IET", zh: "学生软件开发 · UC Davis IET" },
-    subtitle: { en: "MyInfoVault · Java, JSP, MariaDB", zh: "MyInfoVault · Java、JSP、MariaDB" },
+    subtitle: { en: "MyInfoVault · AI CV import, Java", zh: "MyInfoVault · AI 简历导入、Java" },
     modal: true,
   },
   {
@@ -1049,7 +1087,7 @@ function App() {
                 <span>{copy(lang, "Open to new grad SWE roles · Dec 2026", "开放 2026 届校招软件工程岗位 · 2026 年 12 月毕业")}</span>
               </div>
               <h1 className="hero-name">
-                Runling <span className="aw">Li</span>
+                Lynn <span className="aw">Li</span>
               </h1>
               <div className="hero-sub">
                 <span>{copy(lang, "Backend & LLM Agent Engineer", "后端与 LLM Agent 工程师")}</span>
@@ -1059,8 +1097,8 @@ function App() {
             <p className="hero-bio">
               {copy(
                 lang,
-                "I'm a UC Davis CS senior (graduating Dec 2026) who builds backend systems and LLM applications: a high-concurrency Java Spring Boot community platform live at lingocafe.online, RAG pipelines, an iOS app on the App Store, and a job-search agent of my own that runs across iPhone, Mac and a cloud server. I currently work as a student software developer at UC Davis IET.",
-                "我是 UC Davis 计算机科学大四学生（2026 年 12 月毕业），做后端系统和 LLM 应用：已上线 lingocafe.online 的高并发 Java Spring Boot 社区平台、RAG 系统、已上架 App Store 的 iOS 应用，以及一套横跨 iPhone、Mac 和云服务器的个人求职 agent。目前在 UC Davis IET 担任学生软件开发。",
+                "I'm a UC Davis CS senior (graduating Dec 2026) who builds LLM agents and backend systems. At UC Davis IET I build AI-assisted CV import for MyInfoVault, a faculty review system with ~15,000 users. On my own I build multi-agent platforms with evaluation harnesses, plus a Java Spring Boot community platform live at lingocafe.online and an iOS app on the App Store.",
+                "我是 UC Davis 计算机科学大四学生（2026 年 12 月毕业），做 LLM Agent 和后端系统。在 UC Davis IET，我为 MyInfoVault（约 15,000 名用户的教职评审系统）开发 AI 辅助的简历导入。业余时间做带评测体系的多 agent 平台，还有已上线 lingocafe.online 的 Java Spring Boot 社区平台和已上架 App Store 的 iOS 应用。",
               )}
             </p>
             <div className="hero-cta">
@@ -1105,7 +1143,7 @@ function App() {
                   __html: copy(
                     lang,
                     "I care about building software that feels <em>fast, reliable, and obvious</em> to use.",
-                    "快、稳、不用想——这是我对自己代码的<em>基本要求</em>。",
+                    "快、稳、不用想，这是我对自己代码的<em>基本要求</em>。",
                   ),
                 }}
               />
@@ -1158,6 +1196,7 @@ function App() {
                   ["MySQL", false],
                   ["PostgreSQL", false],
                   ["Redis", false],
+                  ["Redis Streams", false],
                   ["Kafka", false],
                   ["Elasticsearch", false],
                 ]}
@@ -1167,9 +1206,14 @@ function App() {
                 labelEn="LLM / Agents"
                 labelZh="LLM / Agent"
                 items={[
+                  ["Multi-Agent", true],
+                  ["Agent Harness", true],
                   ["RAG", true],
-                  ["Hybrid Retrieval", true],
-                  ["LangGraph", true],
+                  ["MCP", false],
+                  ["Tool Calling", false],
+                  ["LLM Evaluation", false],
+                  ["Hybrid Retrieval", false],
+                  ["LangGraph", false],
                   ["Claude Code", false],
                   ["LiteLLM", false],
                   ["LlamaIndex", false],
@@ -1191,7 +1235,8 @@ function App() {
                   ["GitHub Actions", false],
                   ["Traefik", false],
                   ["GCP Cloud Run", false],
-                  ["Cloud SQL", false],
+                  ["Cloudflare Workers", false],
+                  ["OpenTelemetry", false],
                   ["Linux", false],
                   ["Git", false],
                 ]}
@@ -1207,18 +1252,40 @@ function App() {
             </div>
             <div className="exp-list">
               {EXPERIENCES.map((exp) => (
-                <div key={exp.org.en} className="card exp-card hov">
-                  <div className="exp-head">
-                    <div>
-                      <div className="exp-role">{exp.role[lang]}</div>
-                      <div className="exp-org">{exp.org[lang]}</div>
-                    </div>
-                    <div className="exp-period">{exp.period[lang]}</div>
+                <div
+                  key={exp.org.en}
+                  className="card exp-card hov"
+                  style={{ "--h": exp.hue } as CSSProperties}
+                >
+                  <div className="exp-top">
+                    <span className="exp-co">
+                      <span className="exp-dot" />
+                      {exp.short[lang]}
+                    </span>
+                    <span className="exp-period">{exp.period[lang]}</span>
                   </div>
-                  <ul className="exp-bullets">
-                    {exp.bullets[lang].map((b, i) => <li key={i}>{b}</li>)}
-                  </ul>
-                  <div className="ptags">
+                  <div className="exp-role">{exp.role[lang]}</div>
+                  <div className="exp-org">{exp.org[lang]}</div>
+                  <div className="exp-stats">
+                    {exp.stats.map((st) => (
+                      <div key={st.value} className="exp-stat">
+                        <div className="exp-stat-v">{st.value}</div>
+                        <div className="exp-stat-l">{st.label[lang]}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <ol className="exp-points">
+                    {exp.bullets[lang].map(([lead, rest], i) => (
+                      <li key={i}>
+                        <span className="exp-num">{String(i + 1).padStart(2, "0")}</span>
+                        <div>
+                          <div className="exp-lead">{lead}</div>
+                          <div className="exp-rest">{rest}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="exp-foot">
                     {exp.stack.map((tag) => <span key={tag} className="ptag">{tag}</span>)}
                   </div>
                 </div>
@@ -1235,8 +1302,8 @@ function App() {
                 <p className="globe-sub">
                   {copy(
                     lang,
-                    "Genuinely open to relocating globally for the right opportunity — research labs, startups, or tech teams anywhere in the world. Visa sponsorship welcome.",
-                    "为合适的机会愿意全球搬迁——研究实验室、初创公司、世界各地的技术团队，签证支持亦可接受。",
+                    "Genuinely open to relocating globally for the right opportunity: research labs, startups, or tech teams anywhere in the world. Visa sponsorship welcome.",
+                    "为合适的机会愿意全球搬迁：研究实验室、初创公司、世界各地的技术团队，签证支持亦可接受。",
                   )}
                 </p>
                 <div className="globe-tags">
@@ -1342,7 +1409,7 @@ function App() {
                     <span className="parrow"><LucideIcon name="arrow-up-right" size={17} /></span>
                   </div>
                   <div className="pname">{copy(lang, "Fake LinkedIn Post Machine", "假 LinkedIn 帖子生成器")}</div>
-                  <div className="pdesc">{copy(lang, "Generates ridiculously polished fictional professional updates — powered by AI", "AI 生成荒诞而精美的职场炫耀帖")}</div>
+                  <div className="pdesc">{copy(lang, "Generates ridiculously polished fictional professional updates, powered by AI", "AI 生成荒诞而精美的职场炫耀帖")}</div>
                   <div className="ptags">
                     <span className="ptag">DeepSeek</span>
                     <span className="ptag">gpt-image-2</span>
