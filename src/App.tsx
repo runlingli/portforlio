@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
+import CosmosCard from "./CosmosCard";
 
 declare global {
   interface Window {
@@ -793,9 +794,6 @@ function App() {
   const [activeNav, setActiveNav] = useState("top");
   const [activeProject, setActiveProject] = useState<number | null>(null);
   const bgCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const planetCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const planetCardRef = useRef<HTMLDivElement | null>(null);
-  const planetHintRef = useRef<HTMLDivElement | null>(null);
   const navLockRef = useRef(false);
   const navLockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -890,151 +888,6 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    const card = planetCardRef.current;
-    const canvas = planetCanvasRef.current;
-    const hint = planetHintRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!card || !canvas || !hint || !ctx) return;
-
-    type Particle = { x: number; y: number; vx: number; vy: number; sz: number; op: number; hue: number; ambient: boolean };
-    let W = 0, H = 0;
-    // mass starts at 0; set to initial value after layout is measured
-    const st = { p: [] as Particle[], mx: 0, my: 0, active: false, px: 0, py: 0, mass: 0, raf: null as number | null, timer: 0, interacted: false };
-
-    const spawnAmbient = () => {
-      if (!W || !H) return;
-      st.p.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45, sz: Math.random() * 1.1 + .25, op: .06 + Math.random() * .14, hue: 195 + Math.random() * 80, ambient: true });
-    };
-
-    const init = () => {
-      const r = card.getBoundingClientRect();
-      if (!r.width || !r.height) return false; // layout not ready
-      W = canvas.width = r.width; H = canvas.height = r.height;
-      if (st.p.length === 0) {
-        st.px = W / 2; st.py = H / 2;
-        st.mass = 38; // visible initial planet in card center
-        for (let i = 0; i < 24; i++) spawnAmbient();
-      }
-      return true;
-    };
-
-    const planetR = (mass: number) => mass * .38;
-
-    const loop = () => {
-      // Self-heal if layout wasn't ready at mount time
-      if (!W || !H) { init(); }
-
-      ctx.clearRect(0, 0, W, H);
-
-      if (st.active && ++st.timer % 2 === 0 && st.p.filter(p => !p.ambient).length < 180) {
-        const e = Math.floor(Math.random() * 4);
-        const px = (e === 0 || e === 2) ? Math.random() * W : (e === 1 ? W : 0);
-        const py = e === 0 ? 0 : e === 2 ? H : Math.random() * H;
-        st.p.push({ x: px + (Math.random() - .5) * 30, y: py + (Math.random() - .5) * 30, vx: (Math.random() - .5) * .8, vy: (Math.random() - .5) * .8, sz: Math.random() * 1.8 + .4, op: .4 + Math.random() * .6, hue: 195 + Math.random() * 70, ambient: false });
-      }
-
-      if (st.active) { st.px += (st.mx - st.px) * .1; st.py += (st.my - st.py) * .1; }
-
-      const dead: number[] = [];
-      for (let i = 0; i < st.p.length; i++) {
-        const p = st.p[i];
-        if (p.ambient) {
-          if (st.active) { p.ambient = false; p.op = .35 + Math.random() * .4; }
-          else {
-            p.x += p.vx; p.y += p.vy;
-            if (p.x < -8) p.x = W + 8; if (p.x > W + 8) p.x = -8;
-            if (p.y < -8) p.y = H + 8; if (p.y > H + 8) p.y = -8;
-          }
-        } else {
-          const dx = st.px - p.x, dy = st.py - p.y, dist = Math.sqrt(dx * dx + dy * dy) || .1;
-          if (st.active && dist < 14) { st.mass += .9; dead.push(i); continue; }
-          if (st.active) {
-            const f = Math.min(220 / (dist * dist), 3.5);
-            p.vx += dx / dist * f; p.vy += dy / dist * f;
-            const sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
-            if (sp > 5.5) { p.vx *= 5.5 / sp; p.vy *= 5.5 / sp; }
-          } else { p.op -= .013; if (p.op <= 0) { dead.push(i); continue; } }
-          p.vx *= .93; p.vy *= .93; p.x += p.vx; p.y += p.vy;
-        }
-        ctx.save(); ctx.globalAlpha = p.op;
-        ctx.fillStyle = p.ambient ? `hsl(${p.hue},55%,72%)` : `hsl(${p.hue},85%,82%)`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      }
-      for (let i = dead.length - 1; i >= 0; i--) st.p.splice(dead[i], 1);
-
-      if (!st.active) {
-        const ambientCount = st.p.filter(p => p.ambient).length;
-        if (ambientCount < 24) spawnAmbient();
-      }
-
-      if (st.mass > .5) {
-        const r = planetR(st.mass);
-        const col = planetColors(st.mass);
-        const aura = ctx.createRadialGradient(st.px, st.py, 0, st.px, st.py, r * 3.8);
-        aura.addColorStop(0, col.a0); aura.addColorStop(.5, col.am); aura.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(st.px, st.py, r * 3.8, 0, Math.PI * 2); ctx.fill();
-        const core = ctx.createRadialGradient(st.px - r * .35, st.py - r * .35, r * .05, st.px, st.py, r);
-        core.addColorStop(0, col.c0); core.addColorStop(.5, col.c1); core.addColorStop(1, col.c2);
-        ctx.fillStyle = core; ctx.beginPath(); ctx.arc(st.px, st.py, r, 0, Math.PI * 2); ctx.fill();
-        ctx.save(); ctx.globalAlpha = .28;
-        ctx.strokeStyle = col.ring; ctx.lineWidth = .9;
-        ctx.beginPath(); ctx.ellipse(st.px, st.py, r * 1.7, r * .5, performance.now() * .0003, 0, Math.PI * 2); ctx.stroke();
-        ctx.restore();
-        // Shrink proportionally when not active so large planets don't linger forever
-        if (!st.active && st.interacted) st.mass = Math.max(st.mass - 1.8, 0);
-      }
-
-      st.raf = requestAnimationFrame(loop);
-    };
-
-    const handleEnter = (e: MouseEvent) => {
-      const rect = card.getBoundingClientRect();
-      st.active = true;
-      st.interacted = true;
-      st.mx = e.clientX - rect.left;
-      st.my = e.clientY - rect.top;
-      hint.style.opacity = "0";
-    };
-    const handleMove = (e: MouseEvent) => {
-      const rect = card.getBoundingClientRect();
-      st.mx = e.clientX - rect.left; st.my = e.clientY - rect.top;
-    };
-    const handleLeave = () => {
-      st.active = false;
-      for (const p of st.p) {
-        if (!p.ambient) { const dx = p.x - st.mx, dy = p.y - st.my, d = Math.sqrt(dx * dx + dy * dy) || 1; p.vx = dx / d * (Math.random() * 7 + 2); p.vy = dy / d * (Math.random() * 7 + 2); }
-      }
-      hint.style.opacity = "1";
-    };
-    const handleResize = () => {
-      const r = card.getBoundingClientRect();
-      W = canvas.width = r.width; H = canvas.height = r.height;
-    };
-
-    // Defer to next RAF to guarantee layout is painted before measuring
-    const initRaf = requestAnimationFrame(() => {
-      if (init()) st.raf = requestAnimationFrame(loop);
-      else {
-        // Fallback: retry once after a frame if layout still not ready
-        st.raf = requestAnimationFrame(() => { init(); st.raf = requestAnimationFrame(loop); });
-      }
-    });
-    card.addEventListener("mouseenter", handleEnter);
-    card.addEventListener("mousemove", handleMove);
-    card.addEventListener("mouseleave", handleLeave);
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      cancelAnimationFrame(initRaf);
-      if (st.raf) cancelAnimationFrame(st.raf);
-      card.removeEventListener("mouseenter", handleEnter);
-      card.removeEventListener("mousemove", handleMove);
-      card.removeEventListener("mouseleave", handleLeave);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
 
   return (
     <>
@@ -1113,12 +966,7 @@ function App() {
             </div>
           </div>
 
-          <div className="card card-planet" id="planet-card" ref={planetCardRef}>
-            <canvas id="planet-canvas" ref={planetCanvasRef} />
-            <div className="planet-hint" id="planet-hint" ref={planetHintRef}>
-              {copy(lang, "hover · every star is a spark of inspiration", "悬停 · 每颗星都是灵感的火花")}
-            </div>
-          </div>
+          <CosmosCard lang={lang} />
 
           <div className="card card-status hov">
             <div className="ctitle">{copy(lang, "// currently", "// 当前状态")}</div>
