@@ -1,22 +1,19 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import "./cosmos-card.css";
 
-type Lang = "en" | "zh";
 const base = import.meta.env.BASE_URL;
 const SPACE_URL = "/space/";
 
 /**
- * 首页第二张卡片：3D 作品集的预览。
- * 三层真实渲染（星云背景、两颗星球、飞行小屋）跟着鼠标做视差，小屋轻轻浮动；
- * 点击后各层朝小屋放大，同时一层和宇宙载入画面相同的暮色从卡片铺满整个屏幕，再进入 /space/。
+ * Three rendered layers preview the 3D portfolio with pointer parallax.
+ * On click, a full-screen fade matches the loading screen at /space/.
  */
-export default function CosmosCard({ lang }: { lang: Lang }) {
+export default function CosmosCard() {
   const cardRef = useRef<HTMLAnchorElement | null>(null);
   const starsRef = useRef<HTMLCanvasElement | null>(null);
   const [entering, setEntering] = useState(false);
-  const t = (en: string, zh: string) => (lang === "zh" ? zh : en);
 
-  // 闪烁的星星和偶尔划过的流星（画面不在视口里时停下）
+  // Pause the stars and meteors when the card leaves the viewport.
   useEffect(() => {
     const card = cardRef.current, cv = starsRef.current;
     const ctx = cv?.getContext("2d");
@@ -59,7 +56,7 @@ export default function CosmosCard({ lang }: { lang: Lang }) {
     return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", resize); };
   }, []);
 
-  // 视差：鼠标或手指在卡片上移动时，越近的层动得越多
+  // Foreground layers move farther than background layers.
   const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
     const card = cardRef.current;
     if (!card) return;
@@ -73,7 +70,7 @@ export default function CosmosCard({ lang }: { lang: Lang }) {
     card.style.setProperty("--mx", "0"); card.style.setProperty("--my", "0");
   };
 
-  // 点击：卡片里的画面朝小屋冲进去，同时暮色从卡片铺满全屏，接上宇宙的载入画面
+  // Zoom toward the cottage while the loading veil expands to fill the screen.
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
@@ -95,7 +92,7 @@ export default function CosmosCard({ lang }: { lang: Lang }) {
     window.setTimeout(() => window.location.assign(SPACE_URL), 1150);
   };
 
-  // 从宇宙用浏览器的返回键回来时，把状态复原
+  // Reset the transition when the browser restores the page from its back-forward cache.
   useEffect(() => {
     const reset = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
@@ -115,16 +112,16 @@ export default function CosmosCard({ lang }: { lang: Lang }) {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       onClick={onClick}
-      aria-label={t("Enter my 3D portfolio: a flying cottage in a cosmos of projects", "进入我的 3D 作品集：一座在宇宙里飞行的小屋，每颗星都是一个项目")}
+      aria-label="Enter my 3D portfolio: a flying cottage in a cosmos of projects"
     >
       <div className="cz-layer cz-bg" style={{ backgroundImage: `url(${base}cosmos/bg.webp)` }} />
       <canvas className="cz-stars" ref={starsRef} aria-hidden="true" />
       <div className="cz-layer cz-planets" style={{ backgroundImage: `url(${base}cosmos/planets.webp)` }} />
       <div className="cz-layer cz-house" style={{ backgroundImage: `url(${base}cosmos/house.webp)` }} />
-      <div className="cz-label">{t("// 3d portfolio", "// 3D 作品集")}</div>
+      <div className="cz-label">// 3d portfolio</div>
       <div className="cz-hint">
         <span className="cz-dia" aria-hidden="true" />
-        {t("click · step into the cosmos", "点击 · 走进宇宙")}
+        click · step into the cosmos
       </div>
     </a>
   );

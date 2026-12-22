@@ -159,7 +159,7 @@
   gap: 16px;
 }
 
-/* ROW 1: Form & Presets (保持原样) */
+/* Row 1: Form and presets */
 .gen-form {
   flex: 1 1 0;
   min-width: 320px;
@@ -170,7 +170,7 @@
   min-width: 320px;
 }
 
-/* ROW 2: Results & Sidebar (并排) */
+/* Row 2: Side-by-side results and sidebar */
 .gen-results {
   flex: 1 1 100%;
   min-width: 400px;

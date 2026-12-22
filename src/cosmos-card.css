@@ -1,4 +1,4 @@
-/* 首页第二张卡片：3D 作品集的预览 */
+/* 3D portfolio preview card */
 .card-cosmos {
   grid-column: span 5;
   padding: 0;
@@ -57,14 +57,14 @@
 .card-cosmos:hover .cz-hint { color: rgba(255, 244, 252, .92); letter-spacing: .16em; }
 .cz-dia { width: 6px; height: 6px; background: #f3c9df; transform: rotate(45deg); box-shadow: 0 0 8px rgba(255, 200, 230, .8); }
 
-/* 点击后：朝小屋冲进去 */
+/* Zoom toward the cottage on entry. */
 .card-cosmos.entering .cz-layer { transition-duration: 1.1s; transition-timing-function: cubic-bezier(.6, 0, .2, 1); transform-origin: 60% 50%; }
 .card-cosmos.entering .cz-bg { transform: scale(1.5); filter: blur(2px) brightness(1.2); }
 .card-cosmos.entering .cz-planets { transform: scale(2.4); filter: blur(4px); opacity: .6; }
 .card-cosmos.entering .cz-house { animation: none; transform: scale(5.5); filter: blur(3px) brightness(1.4); opacity: 0; }
 .card-cosmos.entering .cz-label, .card-cosmos.entering .cz-hint { opacity: 0; transition: opacity .3s; }
 
-/* 和宇宙载入画面同一片暮色，从卡片铺满全屏 */
+/* Expand the veil to match the 3D portfolio loading screen. */
 .cosmos-veil {
   position: fixed; inset: 0; z-index: 9999; pointer-events: none;
   background: linear-gradient(180deg, #25214e 0%, #3d3478 34%, #7d64a6 62%, #c9a0c4 82%, #f0cfdc 100%);
