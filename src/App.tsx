@@ -53,27 +53,6 @@ type InfoRow = {
 
 const PROJECTS: Project[] = [
   {
-    icon: "book-open",
-    iconBackground: "oklch(.92 .05 250)",
-    iconColor: "oklch(.40 .12 250)",
-    surface: "oklch(.92 .04 250)",
-    surfaceAccent: "oklch(.87 .055 250)",
-    labelColor: "oklch(.45 .08 250)",
-    patternRotation: "rotate(30)",
-    name: "LingoCafe",
-    summary: "A language learning community platform with SMS auth, distributed counters, AI-powered feed, and full-text search, live at lingocafe.online.",
-    description: [
-      "Auth & Publish: Spring Security SMS OTP, dual-token stateless sessions; OSS presigned URL frontend direct upload for images, video, and Markdown; DeepSeek one-click article summarization.",
-      "Counter & Like: Redis SDS binary-compact counting, Lua atomic updates, self-healing consistency rebuild; bitmap idempotency with Kafka async aggregation and disaster-replay fallback.",
-      "Feed & Social Graph: Three-tier cache (Caffeine + Redis), hotkey detection, adaptive TTL, single-flight lock; social graph synced via Outbox → Canal → Kafka pipeline.",
-      "Search & AI: Elasticsearch function_score (BM25 + business signals), search_after cursor pagination, RAG Q&A with streaming LLM response.",
-    ],
-    tags: ["Java 21", "Spring Boot", "Redis", "Kafka", "Elasticsearch", "Spring AI"],
-    github: "https://github.com/runlingli/LingoCafe",
-    demo: "https://lingocafe.online",
-    previewImgs: [_p("lingocafe1.png"), _p("lingocafe2.png"), _p("lingocafe3.png")],
-  },
-  {
     icon: "bot",
     iconBackground: "oklch(.92 .05 160)",
     iconColor: "oklch(.40 .12 160)",
@@ -82,46 +61,60 @@ const PROJECTS: Project[] = [
     labelColor: "oklch(.45 .08 160)",
     patternRotation: "rotate(30)",
     name: "PRism",
-    summary: "A code review agent that coordinates specialist checks on pull requests and resumes interrupted reviews from saved checkpoints.",
+    summary: "A multi-agent code review and auto-fix service for GitHub pull requests that backs findings with code evidence and resumes interrupted reviews.",
     description: [
-      "Tracked task state, execution budgets, node retries and persistent checkpoints so interrupted reviews could resume.",
-      "Combined specialist findings in a shared evidence format and used a critic to check them against the pull request diff.",
-      "Built an offline benchmark of 100 synthetic pull request diffs and held out entire repositories for evaluation.",
-      "Processed pull request webhooks with Redis Streams, using worker leases, retries and a dead-letter queue. Recorded traces and metrics with OpenTelemetry and Prometheus.",
+      "Designed a Lead, Worker and Critic workflow in which the Critic reports only findings backed by code evidence. Adding the Critic raised F1 from 0.889 to 0.925.",
+      "Reached 0.925 F1 and 0.947 high-risk recall on a 100-diff synthetic benchmark, up from 0.814 F1 for a single LLM under the same model and budget.",
+      "Resumed interrupted reviews from persistent checkpoints, reusing saved outputs and task state so completed model calls are never repeated.",
+      "Dispatched reviews through Redis Streams consumer groups with lease reclaiming, backoff retries and a dead-letter queue, so a crashed worker's jobs are picked up.",
+      "Generated Python fixes with AST transformations, committing them to a review branch only after compilation and the repository's tests passed.",
+      "Instrumented each review attempt with OpenTelemetry traces and Prometheus failure and retry metrics to pinpoint stalled steps.",
     ],
-    tags: ["Python", "Multi-Agent", "Redis Streams", "PostgreSQL", "OpenTelemetry", "Docker"],
+    tags: ["Python", "Multi-Agent", "Redis Streams", "PostgreSQL", "OpenTelemetry", "Prometheus", "Docker"],
     github: "https://github.com/runlingli/prism",
     demo: null,
   },
   {
-    icon: "shopping-cart",
-    iconBackground: "oklch(.92 .05 80)",
-    iconColor: "oklch(.40 .12 80)",
-    surface: "oklch(.92 .04 80)",
-    surfaceAccent: "oklch(.87 .055 80)",
-    labelColor: "oklch(.45 .08 80)",
+    icon: "book-open",
+    iconBackground: "oklch(.92 .05 250)",
+    iconColor: "oklch(.40 .12 250)",
+    surface: "oklch(.92 .04 250)",
+    surfaceAccent: "oklch(.87 .055 250)",
+    labelColor: "oklch(.45 .08 250)",
     patternRotation: "rotate(30)",
-    name: "CommerceCare",
-    summary: "A six-agent after-sales platform for cross-border e-commerce, with policy checks, human approval and a full trace for every run.",
-    description: ["Router, Product, Order, After-sales, Complaint and Verifier agents route each request by intent, order context and risk level.", "Every request gets a runId recording intent, confidence, risk level, cited evidence and step trace, ending as RESOLVED, WAITING_APPROVAL or WAITING_HUMAN.", "On a 150-sample harness (normal, boundary and adversarial cases), Router/Verifier iterations lifted intent accuracy from 72.6% to 96.2% and end-to-end task success from 63.3% to 92.5%.", "Next.js ops console with 5 pages on Cloudflare Workers; sessions, agent runs, approvals and audit logs persisted in Cloudflare D1."],
-    tags: ["TypeScript", "Multi-Agent", "Cloudflare Workers", "Cloudflare D1", "Next.js", "React"],
-    github: "https://github.com/runlingli/CommerceCare",
-    demo: null,
+    name: "LingoCafe",
+    summary: "A knowledge-sharing community I built and launched solo, with paid content, event-driven feeds, full-text search and streaming RAG answers.",
+    description: [
+      "Built the full stack, including SMS one-time-password login and dual-token authentication in Spring Security.",
+      "Made like counts idempotent and recoverable with Redis Lua counters, asynchronous aggregated writes, bitmap deduplication and Kafka replay.",
+      "Fanned out follow events through an Outbox table, Canal and Kafka, and served feeds from Caffeine and Redis caches with hot-key TTLs, jittered expiry and singleflight.",
+      "Built Elasticsearch search with function_score ranking, search_after pagination and completion suggestions, plus Spring AI summaries and streaming RAG answers.",
+    ],
+    tags: ["Java 21", "Spring Boot", "Kafka", "Redis", "Elasticsearch", "Spring AI", "MySQL", "React"],
+    github: "https://github.com/runlingli/LingoCafe",
+    demo: "https://lingocafe.online",
+    previewImgs: [_p("lingocafe1.png"), _p("lingocafe2.png"), _p("lingocafe3.png")],
   },
   {
-    icon: "heart-handshake",
-    iconBackground: "oklch(.92 .05 300)",
-    iconColor: "oklch(.40 .12 300)",
-    surface: "oklch(.92 .04 300)",
-    surfaceAccent: "oklch(.87 .055 300)",
-    labelColor: "oklch(.45 .08 300)",
-    patternRotation: "rotate(30)",
-    name: "MindBridge",
-    summary: "A campus mental-health platform where a supervisor agent coordinates six specialist agents, with a QLoRA-tuned Qwen2.5 model for risk recognition.",
-    description: ["Spring Boot + Spring AI with dual models (local Ollama and OpenAI), WebFlux SSE streaming chat, Chroma RAG and a MemoryAgent for persistent context.", "Fine-tuned Qwen2.5 with QLoRA on the PsychQA counseling dataset, reaching 90% accuracy in student risk recognition.", "File, email and report tools exposed as MCP services; a RiskGuardianAgent flags high-risk students and alerts counselors through Spring Mail.", "Spring Security RBAC separates admin and student data; the full stack deploys with Docker Compose."],
-    tags: ["Java", "Spring AI", "WebFlux", "MCP", "Chroma", "Qwen2.5"],
-    github: "https://github.com/runlingli/MindBridge",
-    demo: null,
+    icon: "gem",
+    iconBackground: "oklch(.92 .05 290)",
+    iconColor: "oklch(.40 .12 290)",
+    surface: "oklch(.92 .04 290)",
+    surfaceAccent: "oklch(.87 .055 290)",
+    labelColor: "oklch(.45 .08 290)",
+    patternRotation: "rotate(-45)",
+    name: "Glass Card Studio",
+    summary: "A browser editor and real-time WebGL renderer for designing interactive 3D glass cards, live at glass.runling.online.",
+    description: [
+      "Built a real-time Three.js renderer with custom GLSL shaders for refraction, frosted glass and holographic effects, with a separate API for the editor to control materials.",
+      "Built a Svelte 5 editor that saves designs and compresses configurations into shareable URLs with the Compression Streams API.",
+      "Packaged the renderer as a Web Component that pauses offscreen, lowers resolution when frame time rises and frees graphics resources on removal.",
+      "Wrote 28 Vitest and Playwright tests covering configuration restore, HTML export, keyboard controls and component cleanup.",
+    ],
+    tags: ["TypeScript", "Three.js", "Svelte 5", "GLSL", "Vite", "Docker"],
+    github: "https://github.com/runlingli/glass-card-studio",
+    demo: "https://glass.runling.online",
+    previewImgs: [_p("glass1.jpg")],
   },
   {
     icon: "briefcase",
@@ -143,27 +136,6 @@ const PROJECTS: Project[] = [
     demo: null,
   },
   {
-    icon: "layers",
-    iconBackground: "oklch(.92 .05 290)",
-    iconColor: "oklch(.40 .12 290)",
-    surface: "oklch(.92 .04 290)",
-    surfaceAccent: "oklch(.87 .055 290)",
-    labelColor: "oklch(.45 .08 290)",
-    patternRotation: "rotate(-45)",
-    name: "Aconn",
-    summary: "UC Davis campus social app on the App Store; cut search latency from >30s to <3s with hybrid RAG, DeepSeek intent parsing, and ~85% infra cost reduction.",
-    description: [
-      "Replaced Voyage AI (rate-limited, 3 RPM) with locally-served bge-small; DeepSeek LLM intent parsing for query routing; async SSE; latency >30s → <3s.",
-      "Scraped 10+ UC Davis dept sites via Cloudflare bypass; pgvector HNSW fusing tsvector (×1.9) + cosine (×1.35); P@5 = 1.00, R@10 = 1.00 vs 0.80/0.50 baseline.",
-      "Cloud Run → Cloud SQL via Unix domain socket (eliminated 120s TCP hang); weekly Cloud Scheduler pipeline, idempotent Datastore sync; ~85% infra cost reduction.",
-      "Published to App Store.",
-    ],
-    tags: ["Python", "Flask", "pgvector", "DeepSeek", "GCP Cloud Run", "Cloud SQL"],
-    github: null,
-    demo: "https://apps.apple.com/us/app/aconn/id6760412162",
-    previewImgs: [_p("aconn1.png"), _p("aconn2.png"), _p("aconn3.png")],
-  },
-  {
     icon: "brain",
     iconBackground: "oklch(.92 .05 220)",
     iconColor: "oklch(.40 .12 220)",
@@ -181,7 +153,6 @@ const PROJECTS: Project[] = [
     tags: ["Python", "LlamaIndex", "Qdrant", "LangGraph", "FastAPI", "RAGAS"],
     github: "https://github.com/runlingli/TaxCounsel",
     demo: null,
-    minor: true,
   },
   {
     icon: "building-2",
@@ -201,7 +172,6 @@ const PROJECTS: Project[] = [
     tags: ["Go", "RabbitMQ", "PostgreSQL", "MongoDB", "Redis", "Docker"],
     github: "https://github.com/runlingli/TinyRent",
     demo: null,
-    minor: true,
   },
   {
     icon: "scale",
@@ -326,11 +296,31 @@ const EXPERIENCES: Experience[] = [
     hue: 198,
     short: "UC Davis IET",
     role: "Student Software Developer",
-    org: "Information & Educational Technology · MyInfoVault",
+    org: "MyInfoVault, the UC Davis academic merit and promotion system",
     period: "Sep 2026 - Dec 2026",
-    stats: [{ value: "~15,000", label: "users on the academic merit and promotion system" }, { value: "AI + OCR", label: "CV extraction pipeline" }],
-    stack: ["Java", "Spring MVC", "JSP/JSTL", "JavaScript", "jQuery", "MariaDB", "Tomcat 9", "OpenAI API", "Python"],
-    bullets: [["AI-assisted CV import", "PDF and Word upload and review workflows that replace manual record-by-record entry: users inspect, correct and confirm AI-extracted academic records before import."], ["Structured extraction", "OpenAI extraction in Java/Spring MVC turns unstructured CVs into validated records mapped to publication, grant, teaching and service categories."], ["Scanned CVs", "Used OCR to extract text from scanned CVs so they could be processed by the import workflow."], ["Production debugging", "Traced a save failure through the browser, Apache/Tomcat logs and MariaDB to an enum rename shipped without a schema migration; corrected the values and documented the constraint."], ["Server-side authorization", "Permission checks before mutation and filtered assignable roles block unauthorized user-category changes instead of trusting client-side controls."], ["Approval digests", "Combined VP Office, Post Senate and Post Appeal queues with batched SQL, arrival-time ordering, review links and timezone-aware scheduling."]],
+    stats: [{ value: "~15,000", label: "users on the system" }, { value: "~74%", label: "less CSV export time in local tests" }],
+    stack: ["Java", "Spring MVC", "Python", "OpenAI API", "MariaDB", "JSP", "XSLT"],
+    bullets: [
+      ["LLM-powered CV import", "Classified academic records with the OpenAI API and OCR so faculty can import CVs instead of typing records."],
+      ["Faster report exports", "Ran dossier identity lookups on four Java threads and batched approval-history SQL to speed up annual approval CSV exports."],
+      ["Document access", "Closed a direct-link gap so users cleared only for redacted letters can no longer download the originals."],
+      ["Daily approval digest", "Combined cases and forms from separate approval queues into one daily HTML digest with direct review links, using a scheduled Spring job and batch SQL."],
+    ],
+  },
+  {
+    hue: 30,
+    short: "Surf AI",
+    role: "Software Engineer",
+    org: "Surf AI (Client Project via CodeLab)",
+    period: "Oct 2026 - Dec 2026",
+    stats: [{ value: "82%", label: "lower desktop LCP in a local lab test" }, { value: "53 to 100", label: "Lighthouse Performance, same test" }],
+    stack: ["Python", "FastAPI", "Pydantic", "Claude API", "GitHub Actions", "Next.js", "TypeScript"],
+    bullets: [
+      ["Automated weekly brief", "Replaced a manually compiled SEO report with a GitHub Actions workflow that turns GA4 and Search Console data into validated Claude API summaries posted to Slack."],
+      ["Grounded recommendations", "Built a FastAPI service that turns page evidence into Claude API SEO recommendations, using Pydantic to reject mismatched source text and unknown evidence IDs."],
+      ["Live competitor audits", "Replaced mock dashboard data with an audit service using bounded asyncio concurrency, caching and retries, with errors reported per data source."],
+      ["Homepage performance", "Rebuilt the Next.js hero and replaced a lazy-loaded carousel, cutting desktop LCP from 2.81s to 0.50s."],
+    ],
   },
   {
     hue: 280,
@@ -338,19 +328,27 @@ const EXPERIENCES: Experience[] = [
     role: "Software Engineer Intern",
     org: "Technical Consulting & Research, Inc.",
     period: "Jul 2026 - Sep 2026",
-    stats: [{ value: "33", label: "SQL tables designed" }, { value: "~300", label: "compliance cases to date" }],
-    stack: ["Python", "Flask", "React", "JavaScript", "PostgreSQL", "Jinja"],
-    bullets: [["Data model", "Designed the schema for a cybersecurity compliance platform, linking assessments, framework controls, evidence, remediation plans and reports."], ["Platform refactor", "Built and refactored the Flask assessment platform (versioned assessments, evidence linking, POA&M tracking, PDF/DOCX/CSV reports), splitting a monolithic app.py into Blueprints plus a services layer."], ["Full SDLC", "From requirements to testing and docs; presented weekly progress and roadmap to the CEO and VP of Engineering."]],
+    stats: [{ value: "33", label: "SQL tables designed" }, { value: "~300", label: "cases processed on the platform" }],
+    stack: ["React", "TypeScript", "JavaScript", "SQL", "Figma"],
+    bullets: [
+      ["Data model", "Designed the SQL schema for assessments, evidence, remediation and module permissions on an internal platform, fixing a broken foreign key and two invalid indexes."],
+      ["Assessment workspace", "Built React and TypeScript pages from Figma designs, giving staff one place for client records, evidence and remediation plans instead of a document-based process."],
+    ],
   },
   {
     hue: 150,
-    short: "CodeLab × Google",
-    role: "Contract Software Engineer",
-    org: "Google Careers site",
+    short: "Google Careers",
+    role: "Software Engineer",
+    org: "Google Careers (Client Project via CodeLab)",
     period: "Jan 2026 - Jun 2026",
-    stats: [{ value: "139", label: "real Google jobs matched" }, { value: "20 to 50×", label: "faster PDF parsing" }],
+    stats: [{ value: "20 to 50x", label: "faster PDF parsing on five resumes" }, { value: "Launched", label: "location page, adapted by Google engineers" }],
     stack: ["Python", "FastAPI", "Pydantic", "pytest", "Docker", "GCP Cloud Run", "Next.js", "TypeScript"],
-    bullets: [["Recommender API", "Wrapped the team's resume-to-job recommender in a FastAPI service with 5 endpoints, returning match reasons, seniority and skill overlap."], ["Cloud Run delivery", "Containerized the service, replaced sys.path hacks with a pyproject.toml install, and added 10 smoke tests covering every endpoint and its 400/413/422 paths."], ["Frontend from Figma", "Built the Mountain View locations page in Next.js + TypeScript with a reusable auto-scroll carousel, video player, map card and mobile layout."], ["Parsing benchmark", "Compared pymupdf4llm with Docling for resume PDF-to-text and wrote the FastAPI vs. Flask and Cloud Run cost analysis."]],
+    bullets: [
+      ["Recommender API", "Exposed the team's job recommender as a FastAPI service that takes resume text or PDF and returns matching Google roles with explanations."],
+      ["Parser benchmark", "Compared pymupdf4llm with Docling on speed and text quality. The team adopted pymupdf4llm."],
+      ["Cloud Run trial", "Ran the containerized recommender on GCP Cloud Run and estimated hosting costs across request volumes."],
+      ["Location page", "Built the redesigned Mountain View page with an interactive office map in Next.js and TypeScript from Figma designs."],
+    ],
   },
 ];
 
@@ -388,7 +386,7 @@ const STATUS_ROWS: InfoRow[] = [
     icon: "zap",
     tone: "g",
     title: "Open to new grad roles",
-    subtitle: "Backend · LLM agents · full-stack",
+    subtitle: "Backend · LLM agents",
   },
 ];
 
@@ -808,7 +806,7 @@ function App() {
               </div>
             </div>
             <p className="hero-bio">
-              I'm a UC Davis computer science graduate who builds backend systems and LLM agents. At UC Davis IET, I built AI-assisted CV import for MyInfoVault, an academic merit and promotion system serving about 15,000 users. My projects include PRism, a multi-agent code review tool, and LingoCafe, a live language-learning community built with Spring Boot.
+              I build backend systems and LLM agents. My recent work includes AI-assisted CV import for a UC Davis system with about 15,000 users, validated Claude API services for Surf AI, and PRism, a multi-agent code review service that recovers from interruptions. I hold a B.S. in Computer Science from UC Davis.
             </p>
             <div className="hero-cta">
               <a href="#projects" className="btn btn-p">
@@ -842,18 +840,18 @@ function App() {
             <div>
               <div className="ctitle">{"// about me"}</div>
               <p className="about-q">
-                I care about building software that feels <em>fast, reliable, and obvious</em> to use.
+                I build agents and services that <em>recover from failure, show their evidence, and can be tested</em>.
               </p>
             </div>
             <div className="about-foot">
-              // GPA: 3.812/4.0 · CS Course GPA: 3.965/4.0
+              GPA: 3.812/4.0 · CS Course GPA: 3.965/4.0
             </div>
           </div>
 
           <div className="card card-contact hov" id="contact">
             <div>
-              <div className="ctact-title">{"Let's build useful AI products."}</div>
-              <div className="ctact-sub">{"Open to backend, LLM / agent and full-stack engineering roles."}</div>
+              <div className="ctact-title">{"Let's work together."}</div>
+              <div className="ctact-sub">{"Open to backend and LLM agent engineering roles."}</div>
             </div>
             <div className="clinks">
               <a href="mailto:runlingli10@gmail.com" className="clink">
@@ -884,36 +882,37 @@ function App() {
                   ["Java", true],
                   ["Python", true],
                   ["Spring Boot", true],
+                  ["FastAPI", true],
+                  ["Spring MVC", false],
                   ["Spring Security", false],
-                  ["FastAPI", false],
-                  ["Flask", false],
-                  ["Go", false],
-                  ["MySQL", false],
+                  ["Pydantic", false],
+                  ["asyncio", false],
+                  ["SQL", false],
                   ["PostgreSQL", false],
+                  ["MySQL", false],
+                  ["MariaDB", false],
                   ["Redis", false],
-                  ["Redis Streams", false],
                   ["Kafka", false],
                   ["Elasticsearch", false],
+                  ["Go", false],
                 ]}
               />
               <SkillGroup
                 label="LLM / Agents"
                 items={[
-                  ["Multi-Agent", true],
-                  ["Agent Harness", true],
+                  ["Multi-Agent Workflows", true],
+                  ["Tool Calling", true],
                   ["RAG", true],
-                  ["MCP", false],
-                  ["Tool Calling", false],
-                  ["LLM Evaluation", false],
+                  ["Claude API", false],
+                  ["OpenAI API", false],
+                  ["Structured Outputs", false],
+                  ["Persistent Checkpoints", false],
+                  ["Sandboxed Execution", false],
+                  ["Regression Evaluation", false],
                   ["Hybrid Retrieval", false],
-                  ["LangGraph", false],
-                  ["Claude Code", false],
-                  ["LiteLLM", false],
-                  ["LlamaIndex", false],
-                  ["Qdrant", false],
-                  ["pgvector", false],
                   ["Spring AI", false],
-                  ["RAGAS", false],
+                  ["LangGraph", false],
+                  ["Qdrant", false],
                 ]}
               />
               <SkillGroup
@@ -921,14 +920,14 @@ function App() {
                 items={[
                   ["React", true],
                   ["TypeScript", true],
-                  ["SwiftUI", false],
+                  ["Next.js", false],
                   ["Docker", false],
                   ["GitHub Actions", false],
-                  ["Traefik", false],
                   ["GCP Cloud Run", false],
-                  ["Cloudflare Workers", false],
                   ["OpenTelemetry", false],
-                  ["Linux", false],
+                  ["Prometheus", false],
+                  ["pytest", false],
+                  ["Playwright", false],
                   ["Git", false],
                 ]}
               />
@@ -989,9 +988,9 @@ function App() {
             <div className="globe-inner">
               <div>
                 <div className="ctitle">{"// relocation"}</div>
-                <h2 className="globe-h2">{"Available anywhere on Earth."}</h2>
+                <h2 className="globe-h2">{"Open to relocation."}</h2>
                 <p className="globe-sub">
-                  {"Genuinely open to relocating globally for the right opportunity: research labs, startups, or tech teams anywhere in the world. Visa sponsorship welcome."}
+                  {"Open to relocating for backend and LLM agent roles, in the United States or abroad, and to working remotely."}
                 </p>
                 <div className="globe-tags">
                   {["North America", "Europe", "Asia Pacific", "Remote"].map((r) => (
@@ -1071,43 +1070,6 @@ function App() {
                   </div>
                 </button>
               ))}
-            </div>
-          </div>
-
-          <div className="fun-section">
-            <div className="proj-hdr">
-              <span className="proj-hdr-lbl">{"// just for fun"}</span>
-              <div className="proj-hdr-line" />
-            </div>
-            <div className="fun-grid">
-              <button
-                type="button"
-                className="card card-proj fun-card"
-                onClick={() => (window as any).navigate?.("/linkedin-post")}
-              >
-                <div className="ppreview">
-                  <img src={_p("linkedin1.png")} alt="LinkedIn Post Machine" loading="lazy" className="ppreview-img" />
-                </div>
-                <div className="pbody">
-                  <div className="ptop">
-                    <div className="picon" style={{ background: "oklch(.93 .05 70)" }}>
-                      <LucideIcon name="sparkles" size={18} style={{ color: "oklch(.55 .14 60)" }} />
-                    </div>
-                    <span className="parrow"><LucideIcon name="arrow-up-right" size={17} /></span>
-                  </div>
-                  <div className="pname">{"Fake LinkedIn Post Machine"}</div>
-                  <div className="pdesc">{"Generates ridiculously polished fictional professional updates, powered by AI"}</div>
-                  <div className="ptags">
-                    <span className="ptag">DeepSeek</span>
-                    <span className="ptag">gpt-image-2</span>
-                    <span className="ptag fun-toy-tag">{"just for fun"}</span>
-                  </div>
-                  <div className="pcta">
-                    <LucideIcon name="mouse-pointer-click" size={11} />
-                    <span>{"Try it"}</span>
-                  </div>
-                </div>
-              </button>
             </div>
           </div>
 
