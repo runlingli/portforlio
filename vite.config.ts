@@ -14,14 +14,4 @@ export default defineConfig({
         outDir: "dist-single",
       }
     : {},
-  server: {
-    proxy: {
-      "/openai-proxy": {
-        target: "https://api.openai.com",
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/openai-proxy/, ""),
-      },
-    },
-  },
 });
-
