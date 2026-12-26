@@ -25,12 +25,12 @@
   background-position: 50% 50%;
   pointer-events: none;
   will-change: transform;
-  transition: transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s ease, opacity .9s ease;
+  transition: filter .9s ease, opacity .9s ease;
 }
-.cz-bg { transform: translate3d(calc(var(--mx) * -6px), calc(var(--my) * -6px), 0) scale(1.02); }
-.cz-planets { transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -10px), 0); }
+.cz-bg { transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * -9px), 0) scale(1.03); }
+.cz-planets { transform: translate3d(calc(var(--mx) * -30px), calc(var(--my) * -20px), 0); }
 .cz-house { animation: cz-bob 5.5s ease-in-out infinite; }
-.cz-house { --tx: calc(var(--mx) * 18px); --ty: calc(var(--my) * 14px); transform: translate3d(var(--tx), var(--ty), 0); }
+.cz-house { transform: perspective(900px) translate3d(calc(var(--mx) * 34px), calc(var(--my) * 22px), 0) rotateY(calc(var(--mx) * 7deg)) rotateX(calc(var(--my) * -5deg)); }
 @keyframes cz-bob {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -7px; }
@@ -38,7 +38,11 @@
 .card-cosmos:hover .cz-house { filter: drop-shadow(0 0 18px rgba(255, 214, 236, .35)); }
 .card-cosmos:hover .cz-planets { filter: brightness(1.06); }
 
-.cz-stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+.cz-stars {
+  position: absolute; left: -24px; top: -24px; width: calc(100% + 48px); height: calc(100% + 48px);
+  pointer-events: none; mix-blend-mode: screen;
+  transform: translate3d(calc(var(--mx) * -20px), calc(var(--my) * -14px), 0);
+}
 
 .cz-label {
   position: absolute; top: 16px; left: 18px;
@@ -58,7 +62,7 @@
 .cz-dia { width: 6px; height: 6px; background: #f3c9df; transform: rotate(45deg); box-shadow: 0 0 8px rgba(255, 200, 230, .8); }
 
 /* Zoom toward the cottage on entry. */
-.card-cosmos.entering .cz-layer { transition-duration: 1.1s; transition-timing-function: cubic-bezier(.6, 0, .2, 1); transform-origin: 60% 50%; }
+.card-cosmos.entering .cz-layer { transition: transform 1.1s cubic-bezier(.6, 0, .2, 1), filter 1.1s cubic-bezier(.6, 0, .2, 1), opacity 1.1s cubic-bezier(.6, 0, .2, 1); transform-origin: 60% 50%; }
 .card-cosmos.entering .cz-bg { transform: scale(1.5); filter: blur(2px) brightness(1.2); }
 .card-cosmos.entering .cz-planets { transform: scale(2.4); filter: blur(4px); opacity: .6; }
 .card-cosmos.entering .cz-house { animation: none; transform: scale(5.5); filter: blur(3px) brightness(1.4); opacity: 0; }

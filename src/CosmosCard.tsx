@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL;
 const SPACE_URL = "/space/";
 
 /**
- * Three rendered layers preview the 3D portfolio with pointer parallax.
+ * Three rendered layers preview the 3D portfolio with parallax that follows the pointer across the window.
  * On click, a full-screen fade matches the loading screen at /space/.
  */
 export default function CosmosCard() {
@@ -23,7 +23,7 @@ export default function CosmosCard() {
     const stars = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.1 + 0.35, p: Math.random() * 6.28, s: 0.6 + Math.random() * 1.6 }));
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = card.clientWidth; h = card.clientHeight;
+      w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     const draw = (ms: number) => {
@@ -56,19 +56,44 @@ export default function CosmosCard() {
     return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", resize); };
   }, []);
 
-  // Foreground layers move farther than background layers.
-  const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
+  // Follow the pointer anywhere in the window. CSS gives each layer its own depth.
+  useEffect(() => {
     const card = cardRef.current;
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-    card.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
-  };
-  const onLeave = () => {
-    const card = cardRef.current;
-    if (!card) return;
-    card.style.setProperty("--mx", "0"); card.style.setProperty("--my", "0");
-  };
+    if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, last = 0, x = 0, y = 0, tx = 0, ty = 0;
+    const step = (now: number) => {
+      const k = 1 - Math.exp(-Math.min(now - last, 50) / 110);
+      last = now;
+      x += (tx - x) * k; y += (ty - y) * k;
+      const settled = Math.abs(tx - x) + Math.abs(ty - y) < 0.002;
+      if (settled) { x = tx; y = ty; }
+      card.style.setProperty("--mx", x.toFixed(4));
+      card.style.setProperty("--my", y.toFixed(4));
+      raf = settled ? 0 : requestAnimationFrame(step);
+    };
+    const aim = (nx: number, ny: number) => {
+      tx = nx; ty = ny;
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const r = card.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      // tanh stays responsive over the card and levels off toward the window edges.
+      aim(
+        Math.tanh((e.clientX - r.left - r.width / 2) / (window.innerWidth * 0.3)),
+        Math.tanh((e.clientY - r.top - r.height / 2) / (window.innerHeight * 0.35)),
+      );
+    };
+    const onLeave = () => aim(0, 0);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+    };
+  }, []);
 
   // Zoom toward the cottage while the loading veil expands to fill the screen.
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -109,8 +134,6 @@ export default function CosmosCard() {
       href={SPACE_URL}
       className={`card card-cosmos${entering ? " entering" : ""}`}
       id="cosmos-card"
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
       onClick={onClick}
       aria-label="Enter my 3D portfolio: a flying cottage in a cosmos of projects"
     >
