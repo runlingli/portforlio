@@ -137,7 +137,7 @@ export default function CosmosCard() {
       onClick={onClick}
       aria-label="Enter my 3D portfolio: a flying cottage in a cosmos of projects"
     >
-      <div className="cz-layer cz-bg" style={{ backgroundImage: `url(${base}cosmos/bg.webp)` }} />
+      <div className="cz-layer cz-bg" />
       <canvas className="cz-stars" ref={starsRef} aria-hidden="true" />
       <div className="cz-layer cz-planets" style={{ backgroundImage: `url(${base}cosmos/planets.webp)` }} />
       <div className="cz-layer cz-house" style={{ backgroundImage: `url(${base}cosmos/house.webp)` }} />
