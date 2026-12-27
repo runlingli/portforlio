@@ -64,7 +64,7 @@ export const PROJECTS_ZH: Record<string, { name?: string; summary: string; descr
     ],
   },
   reHome: {
-    summary: "HackDavis 2026 作品：搬家季的二手市场，毕业生把家具送给或卖给附近的居民。",
+    summary: "HackDavis 2026 团队作品：搬家季的二手市场，毕业生把家具送给或卖给附近的居民。",
     description: [
       "SwiftUI + Combine 的 iOS App 和 React + Zustand 的网页共用一个 Firebase 后端（Auth + Firestore）。",
       "AI 根据照片帮忙写商品信息，支持取货时间段、实时消息和双方交接确认。",
@@ -98,15 +98,15 @@ type ExperienceZh = { short?: string; role: string; org: string; period: string;
 
 export const EXPERIENCES_ZH: Record<string, ExperienceZh> = {
   "UC Davis IET": {
-    role: "学生软件开发",
-    org: "MyInfoVault，UC Davis 的教职评审系统",
+    role: "学生软件开发工程师",
+    org: "MyInfoVault，UC Davis 的教职晋升评审系统",
     period: "2026.9 至 2026.12",
     stats: [{ value: "约 15,000", label: "系统用户" }, { value: "约 74%", label: "本地测试中 CSV 导出时间的缩短幅度" }],
     bullets: [
       ["用 LLM 导入简历", "用 OpenAI API 和 OCR 给学术记录分类，教职人员可以直接导入简历，不用手动录入。"],
       ["更快的报表导出", "用四个 Java 线程查询档案身份，并批量执行审批历史 SQL，加快年度审批 CSV 导出。"],
       ["文档权限", "修复直接链接的漏洞，只能看脱敏信件的用户不能再下载原件。"],
-      ["每日审批摘要", "用 Spring 定时任务和批量 SQL，把不同审批队列里的案件和表格合并成一封每日 HTML 摘要，附直接审核链接。"],
+      ["每日审批摘要", "用 Spring 定时任务和批量 SQL，把不同审批队列里的案件和表单合并成一封每日 HTML 摘要，附直接审核链接。"],
     ],
   },
   "Surf AI": {
@@ -126,7 +126,7 @@ export const EXPERIENCES_ZH: Record<string, ExperienceZh> = {
     role: "软件工程实习生",
     org: "Technical Consulting & Research, Inc.",
     period: "2026.7 至 2026.9",
-    stats: [{ value: "33", label: "张 SQL 表由我设计" }, { value: "约 300", label: "个案件在平台上处理" }],
+    stats: [{ value: "33", label: "张 SQL 表由我设计" }, { value: "约 300", label: "个案例在平台上处理" }],
     bullets: [
       ["数据模型", "为内部平台的评估、证据、整改和模块权限设计 SQL 结构，修复一个失效的外键和两个无效索引。"],
       ["评估工作区", "按 Figma 设计用 React 和 TypeScript 开发页面，员工可以在一处管理客户记录、证据和整改计划，不再靠文档流转。"],

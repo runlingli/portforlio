@@ -204,7 +204,7 @@ const PROJECTS_EN: Project[] = [
     labelColor: "oklch(.45 .08 15)",
     patternRotation: "rotate(45)",
     name: "reHome",
-    summary: "HackDavis 2026: a move-out marketplace where graduating students give away or sell furniture to local residents.",
+    summary: "HackDavis 2026 team project: a move-out marketplace where graduating students give away or sell furniture to local residents.",
     description: [
       "SwiftUI + Combine iOS app and a React + Zustand web app sharing one Firebase backend (Auth + Firestore).",
       "AI-assisted listing generation from photos, pickup time windows, real-time messaging and two-sided handoff confirmation.",
@@ -816,7 +816,7 @@ function App() {
           <CosmosCard />
 
           <div className="card card-status hov">
-            <div className="ctitle">{t("// currently", "// 近况")}</div>
+            <div className="ctitle">{t("// status", "// 近况")}</div>
             {STATUS_ROWS.map((row) => (
               <StatusRow
                 key={row.title}
