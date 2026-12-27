@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import * as d3 from "d3";
 import * as topojson from "topojson-client";
 import CosmosCard from "./CosmosCard";
+import { ZH, switchLang, t } from "./i18n";
+import { CITIES_ZH, EXPERIENCES_ZH, INTERESTS_ZH, PROJECTS_ZH } from "./zh";
 
 declare global {
   interface Window {
@@ -51,7 +53,7 @@ type InfoRow = {
   modal?: boolean;
 };
 
-const PROJECTS: Project[] = [
+const PROJECTS_EN: Project[] = [
   {
     icon: "bot",
     iconBackground: "oklch(.92 .05 160)",
@@ -272,7 +274,9 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const EXPERIENCES: Experience[] = [
+const PROJECTS = ZH ? PROJECTS_EN.map((p) => ({ ...p, ...PROJECTS_ZH[p.name] })) : PROJECTS_EN;
+
+const EXPERIENCES_EN: Experience[] = [
   {
     hue: 198,
     short: "UC Davis IET",
@@ -333,7 +337,9 @@ const EXPERIENCES: Experience[] = [
   },
 ];
 
-const INTERESTS = [
+const EXPERIENCES = ZH ? EXPERIENCES_EN.map((e) => ({ ...e, ...EXPERIENCES_ZH[e.short] })) : EXPERIENCES_EN;
+
+const INTERESTS_EN = [
   "Spring Boot & distributed systems",
   "Hybrid retrieval & reranking",
   "Kafka & event streaming",
@@ -349,25 +355,27 @@ const INTERESTS = [
   "Language learning tech",
 ];
 
+const INTERESTS = ZH ? INTERESTS_ZH : INTERESTS_EN;
+
 const STATUS_ROWS: InfoRow[] = [
   {
     icon: "graduation-cap",
     tone: "b",
-    title: "B.S. in Computer Science",
-    subtitle: "UC Davis · Dec 2026",
+    title: t("B.S. in Computer Science", "计算机科学学士"),
+    subtitle: t("UC Davis · Dec 2026", "UC Davis · 2026 年 12 月"),
   },
   {
     icon: "cpu",
     tone: "p",
-    title: "Previously at UC Davis IET",
-    subtitle: "MyInfoVault · AI CV import, Java",
+    title: t("Previously at UC Davis IET", "曾在 UC Davis IET 工作"),
+    subtitle: t("MyInfoVault · AI CV import, Java", "MyInfoVault · AI 简历导入、Java"),
     modal: true,
   },
   {
     icon: "zap",
     tone: "g",
-    title: "Open to new grad roles",
-    subtitle: "Backend · LLM agents",
+    title: t("Open to new grad roles", "正在找应届岗位"),
+    subtitle: t("Backend · LLM agents", "后端 · LLM 智能体"),
   },
 ];
 
@@ -588,8 +596,8 @@ function Globe() {
       </div>
       <p className="globe-label" style={{ opacity: pinned ? 1 : 0.45 }}>
         {pinned
-          ? `→ open to relocate: ${pinned.name}, ${pinned.country}`
-          : "spin · click any city"}
+          ? t(`→ open to relocate: ${pinned.name}, ${pinned.country}`, `→ 可以搬去：${CITIES_ZH[pinned.name] ?? pinned.name}`)
+          : t("spin · click any city", "点一下任意城市")}
       </p>
     </div>
   );
@@ -741,11 +749,11 @@ function App() {
         <nav className="sidebar-nav">
           {(["top", "contact", "skills", "experience", "projects"] as const).map((id, i) => {
             const meta = [
-              { icon: "home", label: "Home" },
-              { icon: "mail", label: "Contact" },
-              { icon: "code-2", label: "Skills" },
-              { icon: "briefcase", label: "Experience" },
-              { icon: "layers", label: "Projects" },
+              { icon: "home", label: t("Home", "首页") },
+              { icon: "mail", label: t("Contact", "联系") },
+              { icon: "code-2", label: t("Skills", "技能") },
+              { icon: "briefcase", label: t("Experience", "经历") },
+              { icon: "layers", label: t("Projects", "项目") },
             ][i];
             return (
               <NavLink
@@ -767,6 +775,10 @@ function App() {
               />
             );
           })}
+          <button type="button" className="nav-link nav-lang" onClick={switchLang} aria-label={t("切换到中文", "Switch to English")}>
+            <span className="nav-icon">{t("中", "EN")}</span>
+            <span className="nl">{t("中文", "English")}</span>
+          </button>
         </nav>
       </aside>
 
@@ -776,27 +788,27 @@ function App() {
             <div>
               <div className="hero-avail">
                 <span className="dot" />
-                <span>Open to new grad SWE roles</span>
+                <span>{t("Open to new grad SWE roles", "正在找应届软件工程岗位")}</span>
               </div>
               <h1 className="hero-name">
                 Lynn <span className="aw">Li</span>
               </h1>
               <div className="hero-sub">
-                <span>{"Backend & LLM Agent Engineer"}</span>
+                <span>{t("Backend & LLM Agent Engineer", "后端与 LLM 智能体工程师")}</span>
                 <span className="cursor" />
               </div>
             </div>
             <p className="hero-bio">
-              I build backend systems and LLM agents. My recent work includes AI-assisted CV import for a UC Davis system with about 15,000 users, validated Claude API services for Surf AI, and PRism, a multi-agent code review service that recovers from interruptions. I hold a B.S. in Computer Science from UC Davis.
+              {t("I build backend systems and LLM agents. My recent work includes AI-assisted CV import for a UC Davis system with about 15,000 users, validated Claude API services for Surf AI, and PRism, a multi-agent code review service that recovers from interruptions. I hold a B.S. in Computer Science from UC Davis.", "我做后端系统和 LLM 智能体。最近的工作包括：给 UC Davis 约 15,000 人使用的系统做 AI 简历导入，为 Surf AI 开发带校验的 Claude API 服务，以及 PRism，一个中断后能接着做的多智能体代码审查服务。我是 UC Davis 计算机科学学士。")}
             </p>
             <div className="hero-cta">
               <a href="#projects" className="btn btn-p">
                 <LucideIcon name="layout-grid" size={13} />
-                <span>{"View Projects"}</span>
+                <span>{t("View Projects", "看项目")}</span>
               </a>
               <a href="#contact" className="btn btn-g">
                 <LucideIcon name="mail" size={13} />
-                <span>{"Get in touch"}</span>
+                <span>{t("Get in touch", "联系我")}</span>
               </a>
             </div>
           </div>
@@ -804,7 +816,7 @@ function App() {
           <CosmosCard />
 
           <div className="card card-status hov">
-            <div className="ctitle">{"// currently"}</div>
+            <div className="ctitle">{t("// currently", "// 近况")}</div>
             {STATUS_ROWS.map((row) => (
               <StatusRow
                 key={row.title}
@@ -819,20 +831,20 @@ function App() {
 
           <div className="card card-about hov">
             <div>
-              <div className="ctitle">{"// about me"}</div>
+              <div className="ctitle">{t("// about me", "// 关于我")}</div>
               <p className="about-q">
-                I build agents and services that <em>recover from failure, show their evidence, and can be tested</em>.
+                {ZH ? <>我做的智能体和服务，<em>能从故障里恢复、拿得出证据，也经得起测试</em>。</> : <>I build agents and services that <em>recover from failure, show their evidence, and can be tested</em>.</>}
               </p>
             </div>
             <div className="about-foot">
-              GPA: 3.812/4.0 · CS Course GPA: 3.965/4.0
+              {t("GPA: 3.812/4.0 · CS Course GPA: 3.965/4.0", "GPA 3.812/4.0 · 计算机课程 GPA 3.965/4.0")}
             </div>
           </div>
 
           <div className="card card-contact hov" id="contact">
             <div>
-              <div className="ctact-title">{"Let's work together."}</div>
-              <div className="ctact-sub">{"Open to backend and LLM agent engineering roles."}</div>
+              <div className="ctact-title">{t("Let's work together.", "一起工作吧。")}</div>
+              <div className="ctact-sub">{t("Open to backend and LLM agent engineering roles.", "在找后端和 LLM 智能体方向的工程岗位。")}</div>
             </div>
             <div className="clinks">
               <a href="mailto:runlingli10@gmail.com" className="clink">
@@ -855,10 +867,10 @@ function App() {
           </div>
 
           <div className="card card-skills hov" id="skills">
-            <div className="ctitle">{"// skills & tools"}</div>
+            <div className="ctitle">{t("// skills & tools", "// 技能和工具")}</div>
             <div className="skills-grid">
               <SkillGroup
-                label="Backend"
+                label={t("Backend", "后端")}
                 items={[
                   ["Java", true],
                   ["Python", true],
@@ -879,25 +891,25 @@ function App() {
                 ]}
               />
               <SkillGroup
-                label="LLM / Agents"
+                label={t("LLM / Agents", "LLM / 智能体")}
                 items={[
-                  ["Multi-Agent Workflows", true],
-                  ["Tool Calling", true],
+                  [t("Multi-Agent Workflows", "多智能体流程"), true],
+                  [t("Tool Calling", "工具调用"), true],
                   ["RAG", true],
                   ["Claude API", false],
                   ["OpenAI API", false],
-                  ["Structured Outputs", false],
-                  ["Persistent Checkpoints", false],
-                  ["Sandboxed Execution", false],
-                  ["Regression Evaluation", false],
-                  ["Hybrid Retrieval", false],
+                  [t("Structured Outputs", "结构化输出"), false],
+                  [t("Persistent Checkpoints", "持久化检查点"), false],
+                  [t("Sandboxed Execution", "沙箱执行"), false],
+                  [t("Regression Evaluation", "回归评测"), false],
+                  [t("Hybrid Retrieval", "混合检索"), false],
                   ["Spring AI", false],
                   ["LangGraph", false],
                   ["Qdrant", false],
                 ]}
               />
               <SkillGroup
-                label="Frontend + Infra"
+                label={t("Frontend + Infra", "前端和基础设施")}
                 items={[
                   ["React", true],
                   ["TypeScript", true],
@@ -917,7 +929,7 @@ function App() {
 
           <div className="exp-section" id="experience">
             <div className="proj-hdr">
-              <span className="proj-hdr-lbl">{"// experience"}</span>
+              <span className="proj-hdr-lbl">{t("// experience", "// 经历")}</span>
               <div className="proj-hdr-line" />
               <span className="proj-hdr-count">{EXPERIENCES.length}</span>
             </div>
@@ -965,16 +977,16 @@ function App() {
           </div>
 
           <div className="reloc-section">
-            <div className="globe-bg-text">{"Anywhere."}</div>
+            <div className="globe-bg-text">{t("Anywhere.", "去哪都行")}</div>
             <div className="globe-inner">
               <div>
-                <div className="ctitle">{"// relocation"}</div>
-                <h2 className="globe-h2">{"Open to relocation."}</h2>
+                <div className="ctitle">{t("// relocation", "// 去哪工作")}</div>
+                <h2 className="globe-h2">{t("Open to relocation.", "可以搬家。")}</h2>
                 <p className="globe-sub">
-                  {"Open to relocating for backend and LLM agent roles, in the United States or abroad, and to working remotely."}
+                  {t("Open to relocating for backend and LLM agent roles, in the United States or abroad, and to working remotely.", "后端和 LLM 智能体方向的岗位，美国或海外都可以搬过去，也可以远程。")}
                 </p>
                 <div className="globe-tags">
-                  {["North America", "Europe", "Asia Pacific", "Remote"].map((r) => (
+                  {t(["North America", "Europe", "Asia Pacific", "Remote"], ["北美", "欧洲", "亚太", "远程"]).map((r) => (
                     <span key={r} className="ptag">{r}</span>
                   ))}
                 </div>
@@ -985,7 +997,7 @@ function App() {
 
           <div className="proj-section" id="projects">
             <div className="proj-hdr">
-              <span className="proj-hdr-lbl">{"// projects"}</span>
+              <span className="proj-hdr-lbl">{t("// projects", "// 项目")}</span>
               <div className="proj-hdr-line" />
               <span className="proj-hdr-count">{PROJECTS.filter((p) => !p.minor).length}</span>
             </div>
@@ -1013,7 +1025,7 @@ function App() {
                     </div>
                     <div className="pcta">
                       <LucideIcon name="mouse-pointer-click" size={11} />
-                      <span>{"View details"}</span>
+                      <span>{t("View details", "查看详情")}</span>
                     </div>
                   </div>
                 </button>
@@ -1023,7 +1035,7 @@ function App() {
 
           <div className="proj-section more-section">
             <div className="proj-hdr">
-              <span className="proj-hdr-lbl">{"// more builds"}</span>
+              <span className="proj-hdr-lbl">{t("// more builds", "// 更多作品")}</span>
               <div className="proj-hdr-line" />
               <span className="proj-hdr-count">{PROJECTS.filter((p) => p.minor).length}</span>
             </div>
@@ -1057,7 +1069,7 @@ function App() {
           <div className="card card-ticker hov">
             <div className="ticker-lbl">
               <LucideIcon name="chevrons-right" size={12} />
-              <span>{"interests"}</span>
+              <span>{t("interests", "兴趣")}</span>
             </div>
             <div className="ticker-track">
               <div className="ticker-inner">
@@ -1095,7 +1107,7 @@ function App() {
               <ul className="mdesc-list">
                 {modalProject.description.map((point, i) => <li key={i}>{point}</li>)}
               </ul>
-              <div className="ms-title">{"Tech Stack"}</div>
+              <div className="ms-title">{t("Tech Stack", "技术栈")}</div>
               <div className="mtags">
                 {modalProject.tags.map((tag) => (
                   <span key={tag} className="mtag">
@@ -1103,7 +1115,7 @@ function App() {
                   </span>
                 ))}
               </div>
-              {(modalProject.github || modalProject.demo) && <div className="ms-title">{"Links"}</div>}
+              {(modalProject.github || modalProject.demo) && <div className="ms-title">{t("Links", "链接")}</div>}
               <div className="mlinks">
                 {modalProject.github ? (
                   <a href={modalProject.github} className="mlink sec" target="_blank" rel="noreferrer">
@@ -1114,7 +1126,7 @@ function App() {
                 {modalProject.demo ? (
                   <a href={modalProject.demo} className="mlink pri" target="_blank" rel="noreferrer">
                     <LucideIcon name="external-link" size={13} />
-                    {modalProject.name === "Aconn" ? "App Store" : "Live Demo"}
+                    {modalProject.name === "Aconn" ? "App Store" : t("Live Demo", "在线访问")}
                   </a>
                 ) : null}
               </div>

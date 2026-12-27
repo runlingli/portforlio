@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { t } from "./i18n";
 import "./cosmos-card.css";
 
 const base = import.meta.env.BASE_URL;
@@ -135,16 +136,16 @@ export default function CosmosCard() {
       className={`card card-cosmos${entering ? " entering" : ""}`}
       id="cosmos-card"
       onClick={onClick}
-      aria-label="Enter my 3D portfolio: a flying cottage in a cosmos of projects"
+      aria-label={t("Enter my 3D portfolio: a flying cottage in a cosmos of projects", "进入我的 3D 作品集：一座飞在宇宙里的小屋")}
     >
       <div className="cz-layer cz-bg" />
       <canvas className="cz-stars" ref={starsRef} aria-hidden="true" />
       <div className="cz-layer cz-planets" style={{ backgroundImage: `url(${base}cosmos/planets.webp)` }} />
       <div className="cz-layer cz-house" style={{ backgroundImage: `url(${base}cosmos/house.webp)` }} />
-      <div className="cz-label">// 3d portfolio</div>
+      <div className="cz-label">{t("// 3d portfolio", "// 3D 作品集")}</div>
       <div className="cz-hint">
         <span className="cz-dia" aria-hidden="true" />
-        click · step into the cosmos
+        {t("click · step into the cosmos", "点一下，进入宇宙")}
       </div>
     </a>
   );

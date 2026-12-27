@@ -108,7 +108,11 @@ canvas { display: block; }
   color: oklch(0.97 0.006 80);
 }
 
-.nav-link:focus { outline: none; }
+.nav-lang { border: 0; background: none; font-family: inherit; cursor: pointer; }
+.nav-lang .nav-icon { font-size: 12px; font-weight: 600; }
+.nav-lang:focus-visible { outline: 2px solid var(--muted); }
+
+.nav-link:focus:not(:focus-visible) { outline: none; }
 .nav-link:active { opacity: 1; }
 
 .nav-icon {
